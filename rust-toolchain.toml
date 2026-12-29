@@ -1,0 +1,12 @@
+# rustup reads this from the directory cargo runs in and every parent, so it
+# covers `cd package && cargo ...` and package/tools/build-app.mjs (which runs cargo in
+# package/). rustup installs the pinned toolchain on first use.
+#
+# Embedding applications keep their own rust-toolchain.toml next to their
+# crate; this file only applies to builds started inside this repository.
+[toolchain]
+channel = "1.97.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+# The macOS shell builds for the host triple, which rustup always installs.
+# Add `targets = ["x86_64-pc-windows-msvc"]` etc. when cross-building.

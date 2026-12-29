@@ -1,0 +1,6 @@
+node_modules/
+Pods/
+build/
+derived/
+app/
+macos/.xcode.env.local

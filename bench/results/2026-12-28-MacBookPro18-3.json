@@ -1,0 +1,5307 @@
+{
+  "date": "2026-12-28",
+  "only": [
+    "react-native-macos"
+  ],
+  "machine": {
+    "system": "macos",
+    "release": "macOS 27.2.1",
+    "chip": "Apple M1 Pro",
+    "model": "MacBookPro18,3",
+    "memory_gb": 16,
+    "display_hz": 120
+  },
+  "runs_per_app": 5,
+  "apps": {
+    "dashboard": "the dashboard of WORKLOAD.md: animates for 30 s, then rests",
+    "react-native-template": "the React Native CLI's starter app",
+    "expo-template": "Expo's blank starter app",
+    "stress": "the scenes of WORKLOAD.md: views, text, scrolling and layers, each pushed for 10 s"
+  },
+  "hosts": {
+    "electron": {
+      "group": "browser-based",
+      "description": "react-native-web in Electron (Chromium)"
+    },
+    "tauri": {
+      "group": "browser-based",
+      "description": "react-native-web in Tauri (the system's webview)"
+    },
+    "electrobun": {
+      "group": "browser-based",
+      "description": "react-native-web in Electrobun (the system's webview)"
+    },
+    "react-native-macos": {
+      "group": "native-based",
+      "description": "Microsoft's react-native-macos (AppKit views)"
+    },
+    "react-native-windows": {
+      "group": "native-based",
+      "description": "Microsoft's react-native-windows (Windows composition)"
+    },
+    "react-native-linux": {
+      "group": "another renderer",
+      "description": "react-native-linux (Skia on Vulkan)"
+    },
+    "react-native-gpui": {
+      "group": "another renderer",
+      "description": "react-native-gpui (GPUI)"
+    },
+    "react-native-gpu-desktop": {
+      "group": "another renderer",
+      "description": "this repository's host (wgpu)"
+    },
+    "swiftui": {
+      "group": "not React",
+      "description": "the dashboard written in SwiftUI"
+    },
+    "gpui": {
+      "group": "not React",
+      "description": "the dashboard written in Rust with GPUI"
+    }
+  },
+  "results": {
+    "dashboard": {
+      "electron": {
+        "bytes_on_disk": 264744960,
+        "startup_ms": 833.3,
+        "fps_while_running": 120.0,
+        "animating": {
+          "footprint_bytes": 156504960,
+          "cpu_percent_of_one_core": 59.29,
+          "cycles_per_sec": 1046111205,
+          "instructions_per_sec": 655394569,
+          "cpu_milliwatts": 91.7,
+          "performance_core_percent": 25,
+          "wakeups_per_sec": 322.5,
+          "processes": 4
+        },
+        "static": {
+          "footprint_bytes": 157569944,
+          "cpu_percent_of_one_core": 0.42,
+          "cycles_per_sec": 6375804,
+          "instructions_per_sec": 8910990,
+          "cpu_milliwatts": 1.6,
+          "performance_core_percent": 76,
+          "wakeups_per_sec": 0.9,
+          "processes": 4
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 264744960,
+            "startup_ms": 826.4,
+            "animating": {
+              "footprint_bytes": 156734336,
+              "cpu_percent_of_one_core": 62.37,
+              "cycles_per_sec": 1083496113,
+              "instructions_per_sec": 655394569,
+              "cpu_milliwatts": 82.3,
+              "performance_core_percent": 23,
+              "wakeups_per_sec": 318.9,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 157389672,
+              "cpu_percent_of_one_core": 0.41,
+              "cycles_per_sec": 6377922,
+              "instructions_per_sec": 8910990,
+              "cpu_milliwatts": 1.6,
+              "performance_core_percent": 76,
+              "wakeups_per_sec": 0.9,
+              "sample_seconds": 19.99,
+              "processes": 4
+            },
+            "frames_while_running": 3601,
+            "fps_while_running": 120.0
+          },
+          {
+            "bytes_on_disk": 264744960,
+            "startup_ms": 833.3,
+            "animating": {
+              "footprint_bytes": 157012768,
+              "cpu_percent_of_one_core": 59.29,
+              "cycles_per_sec": 1041827572,
+              "instructions_per_sec": 658539606,
+              "cpu_milliwatts": 89.1,
+              "performance_core_percent": 25,
+              "wakeups_per_sec": 324.0,
+              "sample_seconds": 20.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 157733688,
+              "cpu_percent_of_one_core": 0.42,
+              "cycles_per_sec": 6237501,
+              "instructions_per_sec": 8614967,
+              "cpu_milliwatts": 1.6,
+              "performance_core_percent": 79,
+              "wakeups_per_sec": 0.9,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "frames_while_running": 3602,
+            "fps_while_running": 120.1
+          },
+          {
+            "bytes_on_disk": 264744960,
+            "startup_ms": 869.4,
+            "animating": {
+              "footprint_bytes": 156504960,
+              "cpu_percent_of_one_core": 59.26,
+              "cycles_per_sec": 1056453425,
+              "instructions_per_sec": 658087168,
+              "cpu_milliwatts": 91.7,
+              "performance_core_percent": 26,
+              "wakeups_per_sec": 321.4,
+              "sample_seconds": 20.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 155620248,
+              "cpu_percent_of_one_core": 0.47,
+              "cycles_per_sec": 6198273,
+              "instructions_per_sec": 8834872,
+              "cpu_milliwatts": 1.5,
+              "performance_core_percent": 76,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 20.0,
+              "processes": 4
+            },
+            "frames_while_running": 3601,
+            "fps_while_running": 120.0
+          },
+          {
+            "bytes_on_disk": 264744960,
+            "startup_ms": 875.6,
+            "animating": {
+              "footprint_bytes": 146559944,
+              "cpu_percent_of_one_core": 19.3,
+              "cycles_per_sec": 582570958,
+              "instructions_per_sec": 651415663,
+              "cpu_milliwatts": 280.6,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 338.4,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 158028744,
+              "cpu_percent_of_one_core": 0.41,
+              "cycles_per_sec": 6523330,
+              "instructions_per_sec": 9300851,
+              "cpu_milliwatts": 1.8,
+              "performance_core_percent": 74,
+              "wakeups_per_sec": 0.8,
+              "sample_seconds": 20.03,
+              "processes": 4
+            },
+            "frames_while_running": 3601,
+            "fps_while_running": 120.0
+          },
+          {
+            "bytes_on_disk": 264744960,
+            "startup_ms": 763.5,
+            "animating": {
+              "footprint_bytes": 154932048,
+              "cpu_percent_of_one_core": 59.65,
+              "cycles_per_sec": 1046111205,
+              "instructions_per_sec": 654966509,
+              "cpu_milliwatts": 93.0,
+              "performance_core_percent": 25,
+              "wakeups_per_sec": 322.5,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 157569944,
+              "cpu_percent_of_one_core": 0.43,
+              "cycles_per_sec": 6375804,
+              "instructions_per_sec": 9016887,
+              "cpu_milliwatts": 1.6,
+              "performance_core_percent": 83,
+              "wakeups_per_sec": 0.9,
+              "sample_seconds": 19.99,
+              "processes": 4
+            },
+            "frames_while_running": 3601,
+            "fps_while_running": 120.0
+          }
+        ]
+      },
+      "tauri": {
+        "bytes_on_disk": 6262784,
+        "startup_ms": 605.9,
+        "fps_while_running": 59.9,
+        "animating": {
+          "footprint_bytes": 116935824,
+          "cpu_percent_of_one_core": 36.62,
+          "cycles_per_sec": 613324948,
+          "instructions_per_sec": 469230855,
+          "cpu_milliwatts": 63.1,
+          "performance_core_percent": 20,
+          "wakeups_per_sec": 336.2,
+          "processes": 4
+        },
+        "static": {
+          "footprint_bytes": 108612872,
+          "cpu_percent_of_one_core": 0.03,
+          "cycles_per_sec": 317494,
+          "instructions_per_sec": 164140,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 15,
+          "wakeups_per_sec": 1.6,
+          "processes": 4
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 607.0,
+            "animating": {
+              "footprint_bytes": 115035352,
+              "cpu_percent_of_one_core": 36.17,
+              "cycles_per_sec": 623906609,
+              "instructions_per_sec": 460750001,
+              "cpu_milliwatts": 63.1,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 335.2,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 103369968,
+              "cpu_percent_of_one_core": 0.13,
+              "cycles_per_sec": 1850141,
+              "instructions_per_sec": 942723,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 21,
+              "wakeups_per_sec": 1.8,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "frames_while_running": 1797,
+            "fps_while_running": 59.9
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 603.7,
+            "animating": {
+              "footprint_bytes": 120540304,
+              "cpu_percent_of_one_core": 36.77,
+              "cycles_per_sec": 619474486,
+              "instructions_per_sec": 469230855,
+              "cpu_milliwatts": 63.4,
+              "performance_core_percent": 19,
+              "wakeups_per_sec": 336.4,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 113200272,
+              "cpu_percent_of_one_core": 0.13,
+              "cycles_per_sec": 1667130,
+              "instructions_per_sec": 975719,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 24,
+              "wakeups_per_sec": 1.9,
+              "sample_seconds": 20.0,
+              "processes": 4
+            },
+            "frames_while_running": 1798,
+            "fps_while_running": 59.9
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 602.9,
+            "animating": {
+              "footprint_bytes": 117738736,
+              "cpu_percent_of_one_core": 36.09,
+              "cycles_per_sec": 613324948,
+              "instructions_per_sec": 465559777,
+              "cpu_milliwatts": 62.4,
+              "performance_core_percent": 20,
+              "wakeups_per_sec": 336.2,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 108612872,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 296789,
+              "instructions_per_sec": 164140,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 1,
+              "wakeups_per_sec": 1.6,
+              "sample_seconds": 20.0,
+              "processes": 4
+            },
+            "frames_while_running": 1797,
+            "fps_while_running": 59.9
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 623.0,
+            "animating": {
+              "footprint_bytes": 116935824,
+              "cpu_percent_of_one_core": 36.62,
+              "cycles_per_sec": 597720543,
+              "instructions_per_sec": 469811420,
+              "cpu_milliwatts": 62.7,
+              "performance_core_percent": 20,
+              "wakeups_per_sec": 338.8,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 106876072,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 171860,
+              "instructions_per_sec": 112222,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 15,
+              "wakeups_per_sec": 1.3,
+              "sample_seconds": 20.02,
+              "processes": 4
+            },
+            "frames_while_running": 1798,
+            "fps_while_running": 59.9
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 605.9,
+            "animating": {
+              "footprint_bytes": 115838144,
+              "cpu_percent_of_one_core": 36.64,
+              "cycles_per_sec": 604961032,
+              "instructions_per_sec": 473611424,
+              "cpu_milliwatts": 63.7,
+              "performance_core_percent": 21,
+              "wakeups_per_sec": 335.9,
+              "sample_seconds": 20.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 111545560,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 317494,
+              "instructions_per_sec": 134700,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.4,
+              "sample_seconds": 20.01,
+              "processes": 4
+            },
+            "frames_while_running": 1797,
+            "fps_while_running": 59.9
+          }
+        ]
+      },
+      "electrobun": {
+        "bytes_on_disk": 96546816,
+        "startup_ms": 709.6,
+        "fps_while_running": 59.9,
+        "animating": {
+          "footprint_bytes": 135384808,
+          "cpu_percent_of_one_core": 36.54,
+          "cycles_per_sec": 605517372,
+          "instructions_per_sec": 463176640,
+          "cpu_milliwatts": 60.9,
+          "performance_core_percent": 18,
+          "wakeups_per_sec": 275.3,
+          "processes": 5
+        },
+        "static": {
+          "footprint_bytes": 119869304,
+          "cpu_percent_of_one_core": 0.31,
+          "cycles_per_sec": 3465506,
+          "instructions_per_sec": 1823965,
+          "cpu_milliwatts": 0.1,
+          "performance_core_percent": 3,
+          "wakeups_per_sec": 69.8,
+          "processes": 5
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 96546816,
+            "startup_ms": 746.8,
+            "animating": {
+              "footprint_bytes": 135384808,
+              "cpu_percent_of_one_core": 36.97,
+              "cycles_per_sec": 591080975,
+              "instructions_per_sec": 463254224,
+              "cpu_milliwatts": 57.2,
+              "performance_core_percent": 17,
+              "wakeups_per_sec": 276.1,
+              "sample_seconds": 20.03,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 105877248,
+              "cpu_percent_of_one_core": 0.31,
+              "cycles_per_sec": 3211267,
+              "instructions_per_sec": 1818573,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 69.1,
+              "sample_seconds": 20.0,
+              "processes": 5
+            },
+            "frames_while_running": 1799,
+            "fps_while_running": 60.0
+          },
+          {
+            "bytes_on_disk": 96546816,
+            "startup_ms": 727.7,
+            "animating": {
+              "footprint_bytes": 138956592,
+              "cpu_percent_of_one_core": 35.68,
+              "cycles_per_sec": 599820077,
+              "instructions_per_sec": 461086796,
+              "cpu_milliwatts": 61.9,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 275.3,
+              "sample_seconds": 19.98,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 145428296,
+              "cpu_percent_of_one_core": 0.31,
+              "cycles_per_sec": 3465506,
+              "instructions_per_sec": 1823965,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 2,
+              "wakeups_per_sec": 69.8,
+              "sample_seconds": 20.0,
+              "processes": 5
+            },
+            "frames_while_running": 1798,
+            "fps_while_running": 59.9
+          },
+          {
+            "bytes_on_disk": 96546816,
+            "startup_ms": 706.3,
+            "animating": {
+              "footprint_bytes": 136105752,
+              "cpu_percent_of_one_core": 36.85,
+              "cycles_per_sec": 605517372,
+              "instructions_per_sec": 463335046,
+              "cpu_milliwatts": 59.6,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 272.0,
+              "sample_seconds": 20.01,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 117559088,
+              "cpu_percent_of_one_core": 0.34,
+              "cycles_per_sec": 3577793,
+              "instructions_per_sec": 1867277,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 2,
+              "wakeups_per_sec": 69.8,
+              "sample_seconds": 19.99,
+              "processes": 5
+            },
+            "frames_while_running": 1799,
+            "fps_while_running": 60.0
+          },
+          {
+            "bytes_on_disk": 96546816,
+            "startup_ms": 700.4,
+            "animating": {
+              "footprint_bytes": 130682720,
+              "cpu_percent_of_one_core": 36.34,
+              "cycles_per_sec": 610116086,
+              "instructions_per_sec": 458030714,
+              "cpu_milliwatts": 61.0,
+              "performance_core_percent": 19,
+              "wakeups_per_sec": 278.0,
+              "sample_seconds": 20.01,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 119869304,
+              "cpu_percent_of_one_core": 0.3,
+              "cycles_per_sec": 3147888,
+              "instructions_per_sec": 1770478,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 3,
+              "wakeups_per_sec": 69.1,
+              "sample_seconds": 20.0,
+              "processes": 5
+            },
+            "frames_while_running": 1798,
+            "fps_while_running": 59.9
+          },
+          {
+            "bytes_on_disk": 96546816,
+            "startup_ms": 709.6,
+            "animating": {
+              "footprint_bytes": 134041416,
+              "cpu_percent_of_one_core": 36.54,
+              "cycles_per_sec": 608834992,
+              "instructions_per_sec": 463176640,
+              "cpu_milliwatts": 60.9,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 275.0,
+              "sample_seconds": 20.0,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 136728416,
+              "cpu_percent_of_one_core": 0.45,
+              "cycles_per_sec": 5054770,
+              "instructions_per_sec": 2733454,
+              "cpu_milliwatts": 0.3,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 70.5,
+              "sample_seconds": 19.98,
+              "processes": 5
+            },
+            "frames_while_running": 1798,
+            "fps_while_running": 59.9
+          }
+        ]
+      },
+      "react-native-macos": {
+        "bytes_on_disk": 18112512,
+        "startup_ms": 254.3,
+        "fps_while_running": 1423.0,
+        "animating": {
+          "footprint_bytes": 40109040,
+          "cpu_percent_of_one_core": 107.75,
+          "cycles_per_sec": 3443374139,
+          "instructions_per_sec": 12258970905,
+          "cpu_milliwatts": 3881.6,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 109.5,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 69600264,
+          "cpu_percent_of_one_core": 0.02,
+          "cycles_per_sec": 149262,
+          "instructions_per_sec": 60230,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 5,
+          "wakeups_per_sec": 0.3,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 18112512,
+            "startup_ms": 246.2,
+            "animating": {
+              "footprint_bytes": 40109040,
+              "cpu_percent_of_one_core": 107.74,
+              "cycles_per_sec": 3443374139,
+              "instructions_per_sec": 12258970905,
+              "cpu_milliwatts": 3881.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 107.7,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 72844320,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 149262,
+              "instructions_per_sec": 60230,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 12,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.01,
+              "processes": 1
+            },
+            "frames_while_running": 42690,
+            "fps_while_running": 1423.0
+          },
+          {
+            "bytes_on_disk": 18112512,
+            "startup_ms": 262.0,
+            "animating": {
+              "footprint_bytes": 40190960,
+              "cpu_percent_of_one_core": 107.9,
+              "cycles_per_sec": 3446100986,
+              "instructions_per_sec": 12275095044,
+              "cpu_milliwatts": 3887.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 109.1,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 77038600,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 146664,
+              "instructions_per_sec": 53832,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.2,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 42712,
+            "fps_while_running": 1423.7
+          },
+          {
+            "bytes_on_disk": 18112512,
+            "startup_ms": 254.3,
+            "animating": {
+              "footprint_bytes": 40223728,
+              "cpu_percent_of_one_core": 108.09,
+              "cycles_per_sec": 3445258643,
+              "instructions_per_sec": 12230715796,
+              "cpu_milliwatts": 3875.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 110.2,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 69600264,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 196257,
+              "instructions_per_sec": 67355,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 42638,
+            "fps_while_running": 1421.3
+          },
+          {
+            "bytes_on_disk": 18112512,
+            "startup_ms": 275.6,
+            "animating": {
+              "footprint_bytes": 40043528,
+              "cpu_percent_of_one_core": 107.75,
+              "cycles_per_sec": 3442323423,
+              "instructions_per_sec": 12220573218,
+              "cpu_milliwatts": 3880.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 109.5,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 62325792,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 138627,
+              "instructions_per_sec": 55570,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 0.2,
+              "sample_seconds": 20.01,
+              "processes": 1
+            },
+            "frames_while_running": 42540,
+            "fps_while_running": 1418.0
+          },
+          {
+            "bytes_on_disk": 18112512,
+            "startup_ms": 240.4,
+            "animating": {
+              "footprint_bytes": 39961608,
+              "cpu_percent_of_one_core": 107.74,
+              "cycles_per_sec": 3443304679,
+              "instructions_per_sec": 12274808595,
+              "cpu_milliwatts": 3881.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 109.5,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 69485600,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 236747,
+              "instructions_per_sec": 64928,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 42808,
+            "fps_while_running": 1426.9
+          }
+        ]
+      },
+      "react-native-gpui": {
+        "bytes_on_disk": 31969280,
+        "startup_ms": 281.8,
+        "fps_while_running": 47.2,
+        "animating": {
+          "footprint_bytes": 83739680,
+          "cpu_percent_of_one_core": 25.74,
+          "cycles_per_sec": 436323923,
+          "instructions_per_sec": 310613166,
+          "cpu_milliwatts": 28.0,
+          "performance_core_percent": 5,
+          "wakeups_per_sec": 172.2,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 82773024,
+          "cpu_percent_of_one_core": 0.01,
+          "cycles_per_sec": 71846,
+          "instructions_per_sec": 30428,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 0.3,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 283.8,
+            "animating": {
+              "footprint_bytes": 83952624,
+              "cpu_percent_of_one_core": 25.68,
+              "cycles_per_sec": 434135250,
+              "instructions_per_sec": 308774644,
+              "cpu_milliwatts": 27.8,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 172.3,
+              "sample_seconds": 19.98,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 83035120,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 87890,
+              "instructions_per_sec": 33046,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 1411,
+            "fps_while_running": 47.0
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 269.2,
+            "animating": {
+              "footprint_bytes": 83739680,
+              "cpu_percent_of_one_core": 25.78,
+              "cycles_per_sec": 436323923,
+              "instructions_per_sec": 311345258,
+              "cpu_milliwatts": 28.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 172.2,
+              "sample_seconds": 20.01,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 82773024,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 71846,
+              "instructions_per_sec": 25451,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.01,
+              "processes": 1
+            },
+            "frames_while_running": 1416,
+            "fps_while_running": 47.2
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 259.7,
+            "animating": {
+              "footprint_bytes": 78627848,
+              "cpu_percent_of_one_core": 25.74,
+              "cycles_per_sec": 455725850,
+              "instructions_per_sec": 308107397,
+              "cpu_milliwatts": 31.8,
+              "performance_core_percent": 7,
+              "wakeups_per_sec": 170.6,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 77513736,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 144147,
+              "instructions_per_sec": 71483,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 12,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 1406,
+            "fps_while_running": 46.9
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 285.1,
+            "animating": {
+              "footprint_bytes": 76383216,
+              "cpu_percent_of_one_core": 25.51,
+              "cycles_per_sec": 431430148,
+              "instructions_per_sec": 310613166,
+              "cpu_milliwatts": 29.1,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 172.1,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 74662896,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 69108,
+              "instructions_per_sec": 27624,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 1421,
+            "fps_while_running": 47.4
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 281.8,
+            "animating": {
+              "footprint_bytes": 83919880,
+              "cpu_percent_of_one_core": 26.35,
+              "cycles_per_sec": 440740027,
+              "instructions_per_sec": 311510242,
+              "cpu_milliwatts": 27.3,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 172.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 83084296,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 68305,
+              "instructions_per_sec": 30428,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 1422,
+            "fps_while_running": 47.4
+          }
+        ]
+      },
+      "react-native-gpu-desktop": {
+        "bytes_on_disk": 9850880,
+        "startup_ms": 252.5,
+        "fps_while_running": 119.5,
+        "animating": {
+          "footprint_bytes": 53969904,
+          "cpu_percent_of_one_core": 35.45,
+          "cycles_per_sec": 580906522,
+          "instructions_per_sec": 612551933,
+          "cpu_milliwatts": 86.3,
+          "performance_core_percent": 34,
+          "wakeups_per_sec": 0.6,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 50725872,
+          "cpu_percent_of_one_core": 0.0,
+          "cycles_per_sec": 44865,
+          "instructions_per_sec": 20257,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 0.3,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 217.5,
+            "animating": {
+              "footprint_bytes": 56607752,
+              "cpu_percent_of_one_core": 35.45,
+              "cycles_per_sec": 581649131,
+              "instructions_per_sec": 614903014,
+              "cpu_milliwatts": 90.0,
+              "performance_core_percent": 34,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 52429832,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 25863,
+              "instructions_per_sec": 15830,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 17,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "frames_while_running": 3589,
+            "fps_while_running": 119.6
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 252.5,
+            "animating": {
+              "footprint_bytes": 53969904,
+              "cpu_percent_of_one_core": 34.54,
+              "cycles_per_sec": 559270264,
+              "instructions_per_sec": 611986498,
+              "cpu_milliwatts": 89.9,
+              "performance_core_percent": 35,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 50725872,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 33252,
+              "instructions_per_sec": 16423,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 3578,
+            "fps_while_running": 119.3
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 262.3,
+            "animating": {
+              "footprint_bytes": 53855216,
+              "cpu_percent_of_one_core": 35.74,
+              "cycles_per_sec": 580906522,
+              "instructions_per_sec": 612551933,
+              "cpu_milliwatts": 84.1,
+              "performance_core_percent": 33,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 50201584,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 44865,
+              "instructions_per_sec": 20257,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 3579,
+            "fps_while_running": 119.3
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 252.9,
+            "animating": {
+              "footprint_bytes": 53937160,
+              "cpu_percent_of_one_core": 35.37,
+              "cycles_per_sec": 567410366,
+              "instructions_per_sec": 612511101,
+              "cpu_milliwatts": 86.3,
+              "performance_core_percent": 35,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 50627592,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 45277,
+              "instructions_per_sec": 21702,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 3586,
+            "fps_while_running": 119.5
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 222.5,
+            "animating": {
+              "footprint_bytes": 56099848,
+              "cpu_percent_of_one_core": 35.83,
+              "cycles_per_sec": 583291990,
+              "instructions_per_sec": 612959087,
+              "cpu_milliwatts": 85.8,
+              "performance_core_percent": 34,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 53052424,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 46767,
+              "instructions_per_sec": 22023,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 3585,
+            "fps_while_running": 119.5
+          }
+        ]
+      },
+      "swiftui": {
+        "bytes_on_disk": 184320,
+        "startup_ms": 231.0,
+        "fps_while_running": 119.4,
+        "animating": {
+          "footprint_bytes": 25674688,
+          "cpu_percent_of_one_core": 27.56,
+          "cycles_per_sec": 496918989,
+          "instructions_per_sec": 254229016,
+          "cpu_milliwatts": 28.3,
+          "performance_core_percent": 8,
+          "wakeups_per_sec": 122.1,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 24921024,
+          "cpu_percent_of_one_core": 0.05,
+          "cycles_per_sec": 522375,
+          "instructions_per_sec": 116255,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 1.2,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 184320,
+            "startup_ms": 231.9,
+            "animating": {
+              "footprint_bytes": 25936832,
+              "cpu_percent_of_one_core": 27.73,
+              "cycles_per_sec": 507023617,
+              "instructions_per_sec": 255145180,
+              "cpu_milliwatts": 28.3,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 122.9,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 24921024,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 558617,
+              "instructions_per_sec": 111058,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.1,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 3597,
+            "fps_while_running": 119.9
+          },
+          {
+            "bytes_on_disk": 184320,
+            "startup_ms": 231.0,
+            "animating": {
+              "footprint_bytes": 25674688,
+              "cpu_percent_of_one_core": 27.25,
+              "cycles_per_sec": 494501793,
+              "instructions_per_sec": 254229016,
+              "cpu_milliwatts": 28.3,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 122.2,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 25052096,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 529649,
+              "instructions_per_sec": 121379,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.3,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "frames_while_running": 3582,
+            "fps_while_running": 119.4
+          },
+          {
+            "bytes_on_disk": 184320,
+            "startup_ms": 220.7,
+            "animating": {
+              "footprint_bytes": 24888256,
+              "cpu_percent_of_one_core": 27.53,
+              "cycles_per_sec": 496918989,
+              "instructions_per_sec": 255533139,
+              "cpu_milliwatts": 28.5,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 122.1,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 32801728,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 508259,
+              "instructions_per_sec": 116255,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.2,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 3596,
+            "fps_while_running": 119.9
+          },
+          {
+            "bytes_on_disk": 184320,
+            "startup_ms": 234.0,
+            "animating": {
+              "footprint_bytes": 25641944,
+              "cpu_percent_of_one_core": 27.64,
+              "cycles_per_sec": 485282255,
+              "instructions_per_sec": 247453374,
+              "cpu_milliwatts": 26.5,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 121.9,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 24806360,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 449324,
+              "instructions_per_sec": 98749,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 1,
+              "wakeups_per_sec": 1.1,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "frames_while_running": 3437,
+            "fps_while_running": 114.6
+          },
+          {
+            "bytes_on_disk": 184320,
+            "startup_ms": 225.7,
+            "animating": {
+              "footprint_bytes": 25674712,
+              "cpu_percent_of_one_core": 27.56,
+              "cycles_per_sec": 510252919,
+              "instructions_per_sec": 253920003,
+              "cpu_milliwatts": 28.5,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 121.4,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 24789952,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 522375,
+              "instructions_per_sec": 127473,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.3,
+              "sample_seconds": 19.98,
+              "processes": 1
+            },
+            "frames_while_running": 3573,
+            "fps_while_running": 119.1
+          }
+        ]
+      },
+      "gpui": {
+        "bytes_on_disk": 6402048,
+        "startup_ms": 214.9,
+        "fps_while_running": 119.6,
+        "animating": {
+          "footprint_bytes": 56722392,
+          "cpu_percent_of_one_core": 20.22,
+          "cycles_per_sec": 325044862,
+          "instructions_per_sec": 162318467,
+          "cpu_milliwatts": 15.0,
+          "performance_core_percent": 4,
+          "wakeups_per_sec": 41.3,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 52429784,
+          "cpu_percent_of_one_core": 0.04,
+          "cycles_per_sec": 411961,
+          "instructions_per_sec": 193889,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 1.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 6402048,
+            "startup_ms": 216.1,
+            "animating": {
+              "footprint_bytes": 57426904,
+              "cpu_percent_of_one_core": 21.11,
+              "cycles_per_sec": 308852253,
+              "instructions_per_sec": 167989544,
+              "cpu_milliwatts": 14.4,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 238.5,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 52429784,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 528770,
+              "instructions_per_sec": 200438,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 20.01,
+              "processes": 1
+            },
+            "frames_while_running": 3588,
+            "fps_while_running": 119.6
+          },
+          {
+            "bytes_on_disk": 6402048,
+            "startup_ms": 232.0,
+            "animating": {
+              "footprint_bytes": 57033688,
+              "cpu_percent_of_one_core": 20.03,
+              "cycles_per_sec": 325044862,
+              "instructions_per_sec": 162318467,
+              "cpu_milliwatts": 14.6,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 41.3,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 52560856,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 482411,
+              "instructions_per_sec": 203052,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.1,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "frames_while_running": 3617,
+            "fps_while_running": 120.6
+          },
+          {
+            "bytes_on_disk": 6402048,
+            "startup_ms": 200.3,
+            "animating": {
+              "footprint_bytes": 56640472,
+              "cpu_percent_of_one_core": 20.22,
+              "cycles_per_sec": 308879849,
+              "instructions_per_sec": 165003133,
+              "cpu_milliwatts": 15.7,
+              "performance_core_percent": 6,
+              "wakeups_per_sec": 142.8,
+              "sample_seconds": 20.01,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 52364248,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 411961,
+              "instructions_per_sec": 193889,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 27,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 19.97,
+              "processes": 1
+            },
+            "frames_while_running": 3589,
+            "fps_while_running": 119.6
+          },
+          {
+            "bytes_on_disk": 6402048,
+            "startup_ms": 214.9,
+            "animating": {
+              "footprint_bytes": 53855192,
+              "cpu_percent_of_one_core": 20.04,
+              "cycles_per_sec": 329182069,
+              "instructions_per_sec": 160896331,
+              "cpu_milliwatts": 15.1,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 1.7,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 48628696,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 376887,
+              "instructions_per_sec": 171277,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 13,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 19.98,
+              "processes": 1
+            },
+            "frames_while_running": 3589,
+            "fps_while_running": 119.6
+          },
+          {
+            "bytes_on_disk": 6402048,
+            "startup_ms": 208.8,
+            "animating": {
+              "footprint_bytes": 56722392,
+              "cpu_percent_of_one_core": 20.33,
+              "cycles_per_sec": 341135519,
+              "instructions_per_sec": 161585368,
+              "cpu_milliwatts": 15.0,
+              "performance_core_percent": 3,
+              "wakeups_per_sec": 29.7,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 52528088,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 393398,
+              "instructions_per_sec": 174704,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 19.99,
+              "processes": 1
+            },
+            "frames_while_running": 3589,
+            "fps_while_running": 119.6
+          }
+        ]
+      }
+    },
+    "react-native-template": {
+      "electron": {
+        "bytes_on_disk": 264900608,
+        "startup_ms": 748.8,
+        "static": {
+          "footprint_bytes": 114988024,
+          "cpu_percent_of_one_core": 0.1,
+          "cycles_per_sec": 992407,
+          "instructions_per_sec": 529671,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 8,
+          "wakeups_per_sec": 2.0,
+          "processes": 4
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 264900608,
+            "startup_ms": 758.9,
+            "static": {
+              "footprint_bytes": 116626352,
+              "cpu_percent_of_one_core": 0.17,
+              "cycles_per_sec": 2166894,
+              "instructions_per_sec": 1198729,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 23,
+              "wakeups_per_sec": 2.3,
+              "sample_seconds": 10.0,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264900608,
+            "startup_ms": 756.9,
+            "static": {
+              "footprint_bytes": 114840568,
+              "cpu_percent_of_one_core": 0.1,
+              "cycles_per_sec": 984711,
+              "instructions_per_sec": 508214,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 2.0,
+              "sample_seconds": 10.0,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264900608,
+            "startup_ms": 748.8,
+            "static": {
+              "footprint_bytes": 114643960,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 714536,
+              "instructions_per_sec": 265098,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 10,
+              "wakeups_per_sec": 1.9,
+              "sample_seconds": 9.99,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264900608,
+            "startup_ms": 744.1,
+            "static": {
+              "footprint_bytes": 114988024,
+              "cpu_percent_of_one_core": 0.09,
+              "cycles_per_sec": 992407,
+              "instructions_per_sec": 657872,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 2.0,
+              "sample_seconds": 10.01,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264900608,
+            "startup_ms": 742.4,
+            "static": {
+              "footprint_bytes": 115643360,
+              "cpu_percent_of_one_core": 0.1,
+              "cycles_per_sec": 997562,
+              "instructions_per_sec": 529671,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 3,
+              "wakeups_per_sec": 2.1,
+              "sample_seconds": 9.99,
+              "processes": 4
+            }
+          }
+        ]
+      },
+      "tauri": {
+        "bytes_on_disk": 6410240,
+        "startup_ms": 583.5,
+        "static": {
+          "footprint_bytes": 105254320,
+          "cpu_percent_of_one_core": 0.2,
+          "cycles_per_sec": 2462235,
+          "instructions_per_sec": 1366790,
+          "cpu_milliwatts": 0.1,
+          "performance_core_percent": 9,
+          "wakeups_per_sec": 7.4,
+          "processes": 4
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 6410240,
+            "startup_ms": 606.1,
+            "static": {
+              "footprint_bytes": 105352552,
+              "cpu_percent_of_one_core": 0.2,
+              "cycles_per_sec": 2556263,
+              "instructions_per_sec": 1369739,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 6,
+              "wakeups_per_sec": 7.2,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6410240,
+            "startup_ms": 578.5,
+            "static": {
+              "footprint_bytes": 105254320,
+              "cpu_percent_of_one_core": 0.21,
+              "cycles_per_sec": 2421425,
+              "instructions_per_sec": 1380373,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 7.9,
+              "sample_seconds": 9.99,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6410240,
+            "startup_ms": 590.8,
+            "static": {
+              "footprint_bytes": 103665120,
+              "cpu_percent_of_one_core": 0.21,
+              "cycles_per_sec": 2462235,
+              "instructions_per_sec": 1366790,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 7.2,
+              "sample_seconds": 9.99,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6410240,
+            "startup_ms": 583.5,
+            "static": {
+              "footprint_bytes": 104549832,
+              "cpu_percent_of_one_core": 0.2,
+              "cycles_per_sec": 2264048,
+              "instructions_per_sec": 1302204,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 7,
+              "wakeups_per_sec": 7.4,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6410240,
+            "startup_ms": 580.0,
+            "static": {
+              "footprint_bytes": 106253672,
+              "cpu_percent_of_one_core": 0.2,
+              "cycles_per_sec": 2538939,
+              "instructions_per_sec": 1334168,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 11,
+              "wakeups_per_sec": 7.5,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          }
+        ]
+      },
+      "electrobun": {
+        "bytes_on_disk": 96702464,
+        "startup_ms": 701.4,
+        "static": {
+          "footprint_bytes": 121671616,
+          "cpu_percent_of_one_core": 0.7,
+          "cycles_per_sec": 7214409,
+          "instructions_per_sec": 3969864,
+          "cpu_milliwatts": 0.2,
+          "performance_core_percent": 2,
+          "wakeups_per_sec": 83.8,
+          "processes": 5
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 96702464,
+            "startup_ms": 701.4,
+            "static": {
+              "footprint_bytes": 120524808,
+              "cpu_percent_of_one_core": 0.68,
+              "cycles_per_sec": 7011528,
+              "instructions_per_sec": 3850496,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 1,
+              "wakeups_per_sec": 82.4,
+              "sample_seconds": 9.99,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96702464,
+            "startup_ms": 698.6,
+            "static": {
+              "footprint_bytes": 122326976,
+              "cpu_percent_of_one_core": 0.68,
+              "cycles_per_sec": 7059951,
+              "instructions_per_sec": 3901472,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 1,
+              "wakeups_per_sec": 83.6,
+              "sample_seconds": 9.99,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96702464,
+            "startup_ms": 714.0,
+            "static": {
+              "footprint_bytes": 120934384,
+              "cpu_percent_of_one_core": 0.7,
+              "cycles_per_sec": 7214409,
+              "instructions_per_sec": 3969864,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 2,
+              "wakeups_per_sec": 86.0,
+              "sample_seconds": 10.0,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96702464,
+            "startup_ms": 716.0,
+            "static": {
+              "footprint_bytes": 121720840,
+              "cpu_percent_of_one_core": 0.7,
+              "cycles_per_sec": 7704236,
+              "instructions_per_sec": 4547116,
+              "cpu_milliwatts": 0.4,
+              "performance_core_percent": 6,
+              "wakeups_per_sec": 83.8,
+              "sample_seconds": 10.0,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96702464,
+            "startup_ms": 692.9,
+            "static": {
+              "footprint_bytes": 121671616,
+              "cpu_percent_of_one_core": 0.75,
+              "cycles_per_sec": 7760537,
+              "instructions_per_sec": 4646181,
+              "cpu_milliwatts": 0.4,
+              "performance_core_percent": 10,
+              "wakeups_per_sec": 85.3,
+              "sample_seconds": 10.0,
+              "processes": 5
+            }
+          }
+        ]
+      },
+      "react-native-macos": {
+        "bytes_on_disk": 18116608,
+        "startup_ms": 262.8,
+        "static": {
+          "footprint_bytes": 35587200,
+          "cpu_percent_of_one_core": 0.03,
+          "cycles_per_sec": 324577,
+          "instructions_per_sec": 174705,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 9,
+          "wakeups_per_sec": 0.5,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 268.7,
+            "static": {
+              "footprint_bytes": 35521640,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 260263,
+              "instructions_per_sec": 163047,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 262.2,
+            "static": {
+              "footprint_bytes": 35832984,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 325100,
+              "instructions_per_sec": 179217,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 262.8,
+            "static": {
+              "footprint_bytes": 35685504,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 362648,
+              "instructions_per_sec": 182462,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 10,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 260.4,
+            "static": {
+              "footprint_bytes": 35587200,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 296961,
+              "instructions_per_sec": 159551,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 6,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 277.2,
+            "static": {
+              "footprint_bytes": 35570816,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 324577,
+              "instructions_per_sec": 174705,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      },
+      "react-native-gpui": {
+        "bytes_on_disk": 31981568,
+        "startup_ms": 234.0,
+        "static": {
+          "footprint_bytes": 66946032,
+          "cpu_percent_of_one_core": 0.04,
+          "cycles_per_sec": 399883,
+          "instructions_per_sec": 218262,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 5,
+          "wakeups_per_sec": 0.6,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 31981568,
+            "startup_ms": 239.0,
+            "static": {
+              "footprint_bytes": 66946032,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 394858,
+              "instructions_per_sec": 206864,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.01,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31981568,
+            "startup_ms": 229.9,
+            "static": {
+              "footprint_bytes": 68535328,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 398630,
+              "instructions_per_sec": 220478,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 10,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31981568,
+            "startup_ms": 234.0,
+            "static": {
+              "footprint_bytes": 68977696,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 424523,
+              "instructions_per_sec": 225550,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 0.7,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31981568,
+            "startup_ms": 238.7,
+            "static": {
+              "footprint_bytes": 66880568,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 409726,
+              "instructions_per_sec": 218262,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31981568,
+            "startup_ms": 228.7,
+            "static": {
+              "footprint_bytes": 66585632,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 399883,
+              "instructions_per_sec": 183273,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      },
+      "react-native-gpu-desktop": {
+        "bytes_on_disk": 9859072,
+        "startup_ms": 248.9,
+        "static": {
+          "footprint_bytes": 56345608,
+          "cpu_percent_of_one_core": 0.03,
+          "cycles_per_sec": 297246,
+          "instructions_per_sec": 171101,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 5,
+          "wakeups_per_sec": 0.6,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 9859072,
+            "startup_ms": 233.6,
+            "static": {
+              "footprint_bytes": 56345608,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 294041,
+              "instructions_per_sec": 173314,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9859072,
+            "startup_ms": 248.9,
+            "static": {
+              "footprint_bytes": 55985160,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 239638,
+              "instructions_per_sec": 161820,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9859072,
+            "startup_ms": 262.6,
+            "static": {
+              "footprint_bytes": 56706032,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 310416,
+              "instructions_per_sec": 170117,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 12,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9859072,
+            "startup_ms": 238.3,
+            "static": {
+              "footprint_bytes": 56460296,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 313886,
+              "instructions_per_sec": 171101,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 9.99,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9859072,
+            "startup_ms": 288.7,
+            "static": {
+              "footprint_bytes": 50021384,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 297246,
+              "instructions_per_sec": 179017,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      }
+    },
+    "expo-template": {
+      "electron": {
+        "bytes_on_disk": 264732672,
+        "startup_ms": 742.3,
+        "static": {
+          "footprint_bytes": 88199992,
+          "cpu_percent_of_one_core": 0.1,
+          "cycles_per_sec": 983595,
+          "instructions_per_sec": 502261,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 4,
+          "wakeups_per_sec": 1.7,
+          "processes": 4
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 264732672,
+            "startup_ms": 737.0,
+            "static": {
+              "footprint_bytes": 88183536,
+              "cpu_percent_of_one_core": 0.13,
+              "cycles_per_sec": 1930415,
+              "instructions_per_sec": 1039269,
+              "cpu_milliwatts": 0.3,
+              "performance_core_percent": 33,
+              "wakeups_per_sec": 1.8,
+              "sample_seconds": 10.0,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264732672,
+            "startup_ms": 742.3,
+            "static": {
+              "footprint_bytes": 88265432,
+              "cpu_percent_of_one_core": 0.1,
+              "cycles_per_sec": 1154058,
+              "instructions_per_sec": 502261,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 1.6,
+              "sample_seconds": 9.99,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264732672,
+            "startup_ms": 736.6,
+            "static": {
+              "footprint_bytes": 88199944,
+              "cpu_percent_of_one_core": 0.06,
+              "cycles_per_sec": 582568,
+              "instructions_per_sec": 268222,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 2,
+              "wakeups_per_sec": 1.9,
+              "sample_seconds": 9.99,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264732672,
+            "startup_ms": 747.6,
+            "static": {
+              "footprint_bytes": 88363760,
+              "cpu_percent_of_one_core": 0.1,
+              "cycles_per_sec": 983595,
+              "instructions_per_sec": 530723,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 1.7,
+              "sample_seconds": 10.01,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 264732672,
+            "startup_ms": 831.1,
+            "static": {
+              "footprint_bytes": 88199992,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 932488,
+              "instructions_per_sec": 243172,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 2,
+              "wakeups_per_sec": 1.5,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          }
+        ]
+      },
+      "tauri": {
+        "bytes_on_disk": 6262784,
+        "startup_ms": 577.5,
+        "static": {
+          "footprint_bytes": 72731768,
+          "cpu_percent_of_one_core": 0.19,
+          "cycles_per_sec": 2242415,
+          "instructions_per_sec": 1316876,
+          "cpu_milliwatts": 0.1,
+          "performance_core_percent": 10,
+          "wakeups_per_sec": 7.1,
+          "processes": 4
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 577.5,
+            "static": {
+              "footprint_bytes": 72731768,
+              "cpu_percent_of_one_core": 0.19,
+              "cycles_per_sec": 2195811,
+              "instructions_per_sec": 1316876,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 19,
+              "wakeups_per_sec": 7.8,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 573.0,
+            "static": {
+              "footprint_bytes": 71273592,
+              "cpu_percent_of_one_core": 0.19,
+              "cycles_per_sec": 2199164,
+              "instructions_per_sec": 1261617,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 7.0,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 591.4,
+            "static": {
+              "footprint_bytes": 74370024,
+              "cpu_percent_of_one_core": 0.21,
+              "cycles_per_sec": 2467529,
+              "instructions_per_sec": 1353768,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 6,
+              "wakeups_per_sec": 7.5,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 594.6,
+            "static": {
+              "footprint_bytes": 72616984,
+              "cpu_percent_of_one_core": 0.18,
+              "cycles_per_sec": 2242415,
+              "instructions_per_sec": 1313607,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 10,
+              "wakeups_per_sec": 7.1,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 568.2,
+            "static": {
+              "footprint_bytes": 73075832,
+              "cpu_percent_of_one_core": 0.22,
+              "cycles_per_sec": 2732133,
+              "instructions_per_sec": 1502876,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 11,
+              "wakeups_per_sec": 7.1,
+              "sample_seconds": 9.98,
+              "processes": 4
+            }
+          }
+        ]
+      },
+      "electrobun": {
+        "bytes_on_disk": 96534528,
+        "startup_ms": 696.3,
+        "static": {
+          "footprint_bytes": 88559288,
+          "cpu_percent_of_one_core": 0.71,
+          "cycles_per_sec": 8481764,
+          "instructions_per_sec": 4560554,
+          "cpu_milliwatts": 0.4,
+          "performance_core_percent": 8,
+          "wakeups_per_sec": 84.0,
+          "processes": 5
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 96534528,
+            "startup_ms": 694.9,
+            "static": {
+              "footprint_bytes": 88575624,
+              "cpu_percent_of_one_core": 0.66,
+              "cycles_per_sec": 7291631,
+              "instructions_per_sec": 4440267,
+              "cpu_milliwatts": 0.4,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 82.6,
+              "sample_seconds": 10.01,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96534528,
+            "startup_ms": 696.3,
+            "static": {
+              "footprint_bytes": 88559288,
+              "cpu_percent_of_one_core": 0.77,
+              "cycles_per_sec": 8553646,
+              "instructions_per_sec": 4578101,
+              "cpu_milliwatts": 0.5,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 84.0,
+              "sample_seconds": 10.0,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96534528,
+            "startup_ms": 700.2,
+            "static": {
+              "footprint_bytes": 88968864,
+              "cpu_percent_of_one_core": 0.63,
+              "cycles_per_sec": 6712904,
+              "instructions_per_sec": 4560554,
+              "cpu_milliwatts": 0.4,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 84.4,
+              "sample_seconds": 10.0,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96534528,
+            "startup_ms": 699.9,
+            "static": {
+              "footprint_bytes": 87068368,
+              "cpu_percent_of_one_core": 0.71,
+              "cycles_per_sec": 8481764,
+              "instructions_per_sec": 3873000,
+              "cpu_milliwatts": 0.3,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 83.3,
+              "sample_seconds": 10.0,
+              "processes": 5
+            }
+          },
+          {
+            "bytes_on_disk": 96534528,
+            "startup_ms": 694.9,
+            "static": {
+              "footprint_bytes": 85872360,
+              "cpu_percent_of_one_core": 1.1,
+              "cycles_per_sec": 14133200,
+              "instructions_per_sec": 7514944,
+              "cpu_milliwatts": 0.7,
+              "performance_core_percent": 13,
+              "wakeups_per_sec": 90.8,
+              "sample_seconds": 9.99,
+              "processes": 5
+            }
+          }
+        ]
+      },
+      "react-native-macos": {
+        "bytes_on_disk": 18108416,
+        "startup_ms": 249.9,
+        "static": {
+          "footprint_bytes": 28296176,
+          "cpu_percent_of_one_core": 0.03,
+          "cycles_per_sec": 319565,
+          "instructions_per_sec": 168704,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 11,
+          "wakeups_per_sec": 0.5,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 18108416,
+            "startup_ms": 252.1,
+            "static": {
+              "footprint_bytes": 27984880,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 306770,
+              "instructions_per_sec": 164702,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 9.98,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18108416,
+            "startup_ms": 249.9,
+            "static": {
+              "footprint_bytes": 28886024,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 355688,
+              "instructions_per_sec": 168704,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 7,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18108416,
+            "startup_ms": 249.2,
+            "static": {
+              "footprint_bytes": 28296176,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 287989,
+              "instructions_per_sec": 171952,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 34,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.01,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18108416,
+            "startup_ms": 247.4,
+            "static": {
+              "footprint_bytes": 28558320,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 319565,
+              "instructions_per_sec": 164380,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 18108416,
+            "startup_ms": 258.9,
+            "static": {
+              "footprint_bytes": 27984904,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 495039,
+              "instructions_per_sec": 172676,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 11,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      },
+      "react-native-gpui": {
+        "bytes_on_disk": 31969280,
+        "startup_ms": 253.1,
+        "static": {
+          "footprint_bytes": 49202160,
+          "cpu_percent_of_one_core": 0.04,
+          "cycles_per_sec": 407078,
+          "instructions_per_sec": 203060,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 11,
+          "wakeups_per_sec": 0.7,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 226.0,
+            "static": {
+              "footprint_bytes": 49611760,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 407078,
+              "instructions_per_sec": 203060,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.7,
+              "sample_seconds": 10.01,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 242.9,
+            "static": {
+              "footprint_bytes": 49202160,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 358993,
+              "instructions_per_sec": 179313,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.7,
+              "sample_seconds": 9.99,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 253.1,
+            "static": {
+              "footprint_bytes": 49513480,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 482944,
+              "instructions_per_sec": 209162,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 12,
+              "wakeups_per_sec": 0.7,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 269.5,
+            "static": {
+              "footprint_bytes": 49021936,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 399457,
+              "instructions_per_sec": 201531,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 18,
+              "wakeups_per_sec": 0.7,
+              "sample_seconds": 9.99,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 31969280,
+            "startup_ms": 257.2,
+            "static": {
+              "footprint_bytes": 49103880,
+              "cpu_percent_of_one_core": 0.04,
+              "cycles_per_sec": 428571,
+              "instructions_per_sec": 203759,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 11,
+              "wakeups_per_sec": 0.7,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      },
+      "react-native-gpu-desktop": {
+        "bytes_on_disk": 9846784,
+        "startup_ms": 224.7,
+        "static": {
+          "footprint_bytes": 46269424,
+          "cpu_percent_of_one_core": 0.03,
+          "cycles_per_sec": 322411,
+          "instructions_per_sec": 181048,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 5,
+          "wakeups_per_sec": 0.5,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 9846784,
+            "startup_ms": 221.0,
+            "static": {
+              "footprint_bytes": 46203888,
+              "cpu_percent_of_one_core": 0.02,
+              "cycles_per_sec": 315343,
+              "instructions_per_sec": 175195,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 9,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9846784,
+            "startup_ms": 240.8,
+            "static": {
+              "footprint_bytes": 46269424,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 322411,
+              "instructions_per_sec": 181048,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 8,
+              "wakeups_per_sec": 0.6,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9846784,
+            "startup_ms": 220.7,
+            "static": {
+              "footprint_bytes": 46269424,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 252007,
+              "instructions_per_sec": 156478,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 10.01,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9846784,
+            "startup_ms": 245.7,
+            "static": {
+              "footprint_bytes": 47793160,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 364935,
+              "instructions_per_sec": 184198,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 5,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 9.98,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 9846784,
+            "startup_ms": 224.7,
+            "static": {
+              "footprint_bytes": 46072816,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 481759,
+              "instructions_per_sec": 193451,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 4,
+              "wakeups_per_sec": 0.5,
+              "sample_seconds": 9.99,
+              "processes": 1
+            }
+          }
+        ]
+      }
+    },
+    "stress": {
+      "electron": {
+        "bytes_on_disk": 264749056,
+        "startup_ms": 733.3,
+        "views": {
+          "footprint_bytes": 247550872,
+          "cpu_percent_of_one_core": 76.09,
+          "cycles_per_sec": 2024942602,
+          "instructions_per_sec": 7119382059,
+          "cpu_milliwatts": 1542.8,
+          "performance_core_percent": 99,
+          "wakeups_per_sec": 303.2,
+          "processes": 4
+        },
+        "text": {
+          "footprint_bytes": 254317536,
+          "cpu_percent_of_one_core": 76.93,
+          "cycles_per_sec": 1991358284,
+          "instructions_per_sec": 6328176498,
+          "cpu_milliwatts": 1441.1,
+          "performance_core_percent": 99,
+          "wakeups_per_sec": 330.0,
+          "processes": 4
+        },
+        "scroll": {
+          "footprint_bytes": 250631160,
+          "cpu_percent_of_one_core": 51.65,
+          "cycles_per_sec": 799057996,
+          "instructions_per_sec": 2136015011,
+          "cpu_milliwatts": 315.7,
+          "performance_core_percent": 97,
+          "wakeups_per_sec": 275.1,
+          "processes": 4
+        },
+        "layers": {
+          "footprint_bytes": 544871608,
+          "cpu_percent_of_one_core": 93.44,
+          "cycles_per_sec": 2636704594,
+          "instructions_per_sec": 7277821957,
+          "cpu_milliwatts": 2117.6,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 290.2,
+          "processes": 4
+        },
+        "static": {
+          "footprint_bytes": 342742272,
+          "cpu_percent_of_one_core": 0.53,
+          "cycles_per_sec": 8129501,
+          "instructions_per_sec": 9528754,
+          "cpu_milliwatts": 1.7,
+          "performance_core_percent": 56,
+          "wakeups_per_sec": 1.4,
+          "processes": 4
+        },
+        "scenes": {
+          "views": {
+            "fps": 120.0,
+            "p99_ms": 10.2
+          },
+          "text": {
+            "fps": 120.0,
+            "p99_ms": 10.3
+          },
+          "scroll": {
+            "fps": 120.0,
+            "p99_ms": 10.3
+          },
+          "layers": {
+            "fps": 21.1,
+            "p99_ms": 58.3
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 264749056,
+            "startup_ms": 687.9,
+            "views": {
+              "footprint_bytes": 247288824,
+              "cpu_percent_of_one_core": 75.74,
+              "cycles_per_sec": 2024942602,
+              "instructions_per_sec": 7124369634,
+              "cpu_milliwatts": 1557.9,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 309.4,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 252056568,
+              "cpu_percent_of_one_core": 75.93,
+              "cycles_per_sec": 2007085608,
+              "instructions_per_sec": 6337566761,
+              "cpu_milliwatts": 1463.5,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 313.1,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 260527120,
+              "cpu_percent_of_one_core": 50.62,
+              "cycles_per_sec": 799332095,
+              "instructions_per_sec": 2139039962,
+              "cpu_milliwatts": 317.4,
+              "performance_core_percent": 97,
+              "wakeups_per_sec": 275.2,
+              "sample_seconds": 6.01,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 553473280,
+              "cpu_percent_of_one_core": 93.44,
+              "cycles_per_sec": 2654882010,
+              "instructions_per_sec": 7253420535,
+              "cpu_milliwatts": 2127.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 293.7,
+              "sample_seconds": 6.01,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 358487296,
+              "cpu_percent_of_one_core": 0.56,
+              "cycles_per_sec": 9204761,
+              "instructions_per_sec": 10295358,
+              "cpu_milliwatts": 2.0,
+              "performance_core_percent": 56,
+              "wakeups_per_sec": 1.3,
+              "sample_seconds": 10.0,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 10.2
+              },
+              "layers": {
+                "fps": 21.1,
+                "p99_ms": 58.4
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 264749056,
+            "startup_ms": 774.6,
+            "views": {
+              "footprint_bytes": 247550872,
+              "cpu_percent_of_one_core": 76.38,
+              "cycles_per_sec": 2028897159,
+              "instructions_per_sec": 7119382059,
+              "cpu_milliwatts": 1541.4,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 300.7,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 254284720,
+              "cpu_percent_of_one_core": 77.76,
+              "cycles_per_sec": 2015027217,
+              "instructions_per_sec": 6326447454,
+              "cpu_milliwatts": 1459.5,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 330.0,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 246600624,
+              "cpu_percent_of_one_core": 52.05,
+              "cycles_per_sec": 820044233,
+              "instructions_per_sec": 2134149650,
+              "cpu_milliwatts": 319.1,
+              "performance_core_percent": 93,
+              "wakeups_per_sec": 272.0,
+              "sample_seconds": 6.01,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 541217928,
+              "cpu_percent_of_one_core": 93.61,
+              "cycles_per_sec": 2651205545,
+              "instructions_per_sec": 7289930222,
+              "cpu_milliwatts": 2117.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 289.2,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 289543352,
+              "cpu_percent_of_one_core": 0.53,
+              "cycles_per_sec": 7980886,
+              "instructions_per_sec": 8686228,
+              "cpu_milliwatts": 1.5,
+              "performance_core_percent": 59,
+              "wakeups_per_sec": 1.3,
+              "sample_seconds": 10.01,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 10.2
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 10.4
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "layers": {
+                "fps": 21.2,
+                "p99_ms": 58.3
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 264749056,
+            "startup_ms": 684.0,
+            "views": {
+              "footprint_bytes": 246748128,
+              "cpu_percent_of_one_core": 76.37,
+              "cycles_per_sec": 2008321381,
+              "instructions_per_sec": 7107804890,
+              "cpu_milliwatts": 1511.1,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 306.9,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 254317536,
+              "cpu_percent_of_one_core": 76.93,
+              "cycles_per_sec": 1991358284,
+              "instructions_per_sec": 6328176498,
+              "cpu_milliwatts": 1441.1,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 332.6,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 250631160,
+              "cpu_percent_of_one_core": 52.1,
+              "cycles_per_sec": 799057996,
+              "instructions_per_sec": 2141359052,
+              "cpu_milliwatts": 315.7,
+              "performance_core_percent": 98,
+              "wakeups_per_sec": 273.6,
+              "sample_seconds": 6.01,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 544871608,
+              "cpu_percent_of_one_core": 93.44,
+              "cycles_per_sec": 2634868424,
+              "instructions_per_sec": 7277821957,
+              "cpu_milliwatts": 2107.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 290.2,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 283825408,
+              "cpu_percent_of_one_core": 0.53,
+              "cycles_per_sec": 8129501,
+              "instructions_per_sec": 9493347,
+              "cpu_milliwatts": 1.7,
+              "performance_core_percent": 38,
+              "wakeups_per_sec": 1.4,
+              "sample_seconds": 10.0,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 10.2
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 10.4
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 10.0
+              },
+              "layers": {
+                "fps": 21.1,
+                "p99_ms": 58.4
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 264749056,
+            "startup_ms": 733.3,
+            "views": {
+              "footprint_bytes": 271307744,
+              "cpu_percent_of_one_core": 76.06,
+              "cycles_per_sec": 2026542793,
+              "instructions_per_sec": 7130767091,
+              "cpu_milliwatts": 1554.3,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 302.2,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 260674528,
+              "cpu_percent_of_one_core": 76.87,
+              "cycles_per_sec": 1943264138,
+              "instructions_per_sec": 6319827780,
+              "cpu_milliwatts": 1366.0,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 298.7,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 268178400,
+              "cpu_percent_of_one_core": 51.13,
+              "cycles_per_sec": 756443966,
+              "instructions_per_sec": 2136015011,
+              "cpu_milliwatts": 303.6,
+              "performance_core_percent": 97,
+              "wakeups_per_sec": 275.1,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 550032568,
+              "cpu_percent_of_one_core": 93.04,
+              "cycles_per_sec": 2618175314,
+              "instructions_per_sec": 7229373374,
+              "cpu_milliwatts": 2091.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 283.2,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 354948376,
+              "cpu_percent_of_one_core": 0.51,
+              "cycles_per_sec": 8128218,
+              "instructions_per_sec": 9528754,
+              "cpu_milliwatts": 1.7,
+              "performance_core_percent": 44,
+              "wakeups_per_sec": 1.5,
+              "sample_seconds": 10.0,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 10.1
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "layers": {
+                "fps": 21.0,
+                "p99_ms": 51.6
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 264749056,
+            "startup_ms": 827.5,
+            "views": {
+              "footprint_bytes": 252466192,
+              "cpu_percent_of_one_core": 76.09,
+              "cycles_per_sec": 2021222636,
+              "instructions_per_sec": 7116527361,
+              "cpu_milliwatts": 1542.8,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 303.2,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 263902224,
+              "cpu_percent_of_one_core": 78.49,
+              "cycles_per_sec": 1988723345,
+              "instructions_per_sec": 6367732615,
+              "cpu_milliwatts": 1400.1,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 332.0,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 250237968,
+              "cpu_percent_of_one_core": 51.65,
+              "cycles_per_sec": 750835475,
+              "instructions_per_sec": 2134275612,
+              "cpu_milliwatts": 298.8,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 301.2,
+              "sample_seconds": 6.01,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 544134352,
+              "cpu_percent_of_one_core": 93.5,
+              "cycles_per_sec": 2636704594,
+              "instructions_per_sec": 7331527843,
+              "cpu_milliwatts": 2122.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 291.7,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 342742272,
+              "cpu_percent_of_one_core": 0.55,
+              "cycles_per_sec": 8811195,
+              "instructions_per_sec": 9940539,
+              "cpu_milliwatts": 2.0,
+              "performance_core_percent": 58,
+              "wakeups_per_sec": 1.5,
+              "sample_seconds": 10.01,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 10.1
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 10.3
+              },
+              "layers": {
+                "fps": 21.3,
+                "p99_ms": 51.7
+              }
+            }
+          }
+        ]
+      },
+      "tauri": {
+        "bytes_on_disk": 6262784,
+        "startup_ms": 599.4,
+        "views": {
+          "footprint_bytes": 200051976,
+          "cpu_percent_of_one_core": 50.27,
+          "cycles_per_sec": 1122466019,
+          "instructions_per_sec": 3957945142,
+          "cpu_milliwatts": 736.2,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 378.2,
+          "processes": 4
+        },
+        "text": {
+          "footprint_bytes": 205524232,
+          "cpu_percent_of_one_core": 54.09,
+          "cycles_per_sec": 1332862617,
+          "instructions_per_sec": 4298518959,
+          "cpu_milliwatts": 952.7,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 318.1,
+          "processes": 4
+        },
+        "scroll": {
+          "footprint_bytes": 266849736,
+          "cpu_percent_of_one_core": 41.33,
+          "cycles_per_sec": 936811019,
+          "instructions_per_sec": 3604939757,
+          "cpu_milliwatts": 662.4,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 289.1,
+          "processes": 4
+        },
+        "layers": {
+          "footprint_bytes": 361926496,
+          "cpu_percent_of_one_core": 171.66,
+          "cycles_per_sec": 5235086640,
+          "instructions_per_sec": 11448076500,
+          "cpu_milliwatts": 3975.0,
+          "performance_core_percent": 96,
+          "wakeups_per_sec": 339.7,
+          "processes": 4
+        },
+        "static": {
+          "footprint_bytes": 182259528,
+          "cpu_percent_of_one_core": 0.07,
+          "cycles_per_sec": 749571,
+          "instructions_per_sec": 369187,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 17,
+          "wakeups_per_sec": 3.0,
+          "processes": 4
+        },
+        "scenes": {
+          "views": {
+            "fps": 60.0,
+            "p99_ms": 19.0
+          },
+          "text": {
+            "fps": 60.0,
+            "p99_ms": 19.0
+          },
+          "scroll": {
+            "fps": 60.0,
+            "p99_ms": 18.0
+          },
+          "layers": {
+            "fps": 60.0,
+            "p99_ms": 24.0
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 587.2,
+            "views": {
+              "footprint_bytes": 194940216,
+              "cpu_percent_of_one_core": 49.68,
+              "cycles_per_sec": 1127298719,
+              "instructions_per_sec": 3957945142,
+              "cpu_milliwatts": 755.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 383.8,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 327044504,
+              "cpu_percent_of_one_core": 54.01,
+              "cycles_per_sec": 1325200687,
+              "instructions_per_sec": 4283623550,
+              "cpu_milliwatts": 944.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 314.7,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 468307568,
+              "cpu_percent_of_one_core": 41.33,
+              "cycles_per_sec": 932506593,
+              "instructions_per_sec": 3605342968,
+              "cpu_milliwatts": 659.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 289.1,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 563875896,
+              "cpu_percent_of_one_core": 169.84,
+              "cycles_per_sec": 5176399620,
+              "instructions_per_sec": 11437560900,
+              "cpu_milliwatts": 3961.0,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 352.6,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 122392632,
+              "cpu_percent_of_one_core": 0.07,
+              "cycles_per_sec": 749571,
+              "instructions_per_sec": 369187,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 3.1,
+              "sample_seconds": 9.99,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 24.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 601.7,
+            "views": {
+              "footprint_bytes": 196299992,
+              "cpu_percent_of_one_core": 50.43,
+              "cycles_per_sec": 1108200585,
+              "instructions_per_sec": 3948959096,
+              "cpu_milliwatts": 724.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 376.8,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 431000984,
+              "cpu_percent_of_one_core": 54.1,
+              "cycles_per_sec": 1340842579,
+              "instructions_per_sec": 4296957237,
+              "cpu_milliwatts": 964.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 318.1,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 462868008,
+              "cpu_percent_of_one_core": 41.31,
+              "cycles_per_sec": 934899591,
+              "instructions_per_sec": 3604683877,
+              "cpu_milliwatts": 659.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 287.3,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 558550976,
+              "cpu_percent_of_one_core": 171.66,
+              "cycles_per_sec": 5235086640,
+              "instructions_per_sec": 11446667439,
+              "cpu_milliwatts": 3975.0,
+              "performance_core_percent": 97,
+              "wakeups_per_sec": 335.7,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 403984320,
+              "cpu_percent_of_one_core": 0.57,
+              "cycles_per_sec": 7954636,
+              "instructions_per_sec": 5904194,
+              "cpu_milliwatts": 0.8,
+              "performance_core_percent": 42,
+              "wakeups_per_sec": 4.8,
+              "sample_seconds": 10.01,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 24.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 615.9,
+            "views": {
+              "footprint_bytes": 200051976,
+              "cpu_percent_of_one_core": 49.72,
+              "cycles_per_sec": 1101504230,
+              "instructions_per_sec": 3957375696,
+              "cpu_milliwatts": 732.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 378.2,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 202525984,
+              "cpu_percent_of_one_core": 54.09,
+              "cycles_per_sec": 1319394830,
+              "instructions_per_sec": 4298518959,
+              "cpu_milliwatts": 941.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 317.3,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 256642480,
+              "cpu_percent_of_one_core": 41.34,
+              "cycles_per_sec": 948447646,
+              "instructions_per_sec": 3608594340,
+              "cpu_milliwatts": 679.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 294.3,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 361926496,
+              "cpu_percent_of_one_core": 171.5,
+              "cycles_per_sec": 5212567438,
+              "instructions_per_sec": 11455059688,
+              "cpu_milliwatts": 3967.7,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 339.7,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 133861216,
+              "cpu_percent_of_one_core": 0.07,
+              "cycles_per_sec": 689884,
+              "instructions_per_sec": 325047,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 3.0,
+              "sample_seconds": 10.0,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 23.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 599.4,
+            "views": {
+              "footprint_bytes": 204623112,
+              "cpu_percent_of_one_core": 50.79,
+              "cycles_per_sec": 1122466019,
+              "instructions_per_sec": 3964570586,
+              "cpu_milliwatts": 736.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 364.4,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 205524232,
+              "cpu_percent_of_one_core": 54.38,
+              "cycles_per_sec": 1332862617,
+              "instructions_per_sec": 4321681713,
+              "cpu_milliwatts": 952.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 319.1,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 266849736,
+              "cpu_percent_of_one_core": 41.27,
+              "cycles_per_sec": 936811019,
+              "instructions_per_sec": 3600237607,
+              "cpu_milliwatts": 662.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 286.8,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 288477000,
+              "cpu_percent_of_one_core": 172.51,
+              "cycles_per_sec": 5257322038,
+              "instructions_per_sec": 11448076500,
+              "cpu_milliwatts": 3977.4,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 333.4,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 182259528,
+              "cpu_percent_of_one_core": 0.07,
+              "cycles_per_sec": 798191,
+              "instructions_per_sec": 498475,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 25,
+              "wakeups_per_sec": 2.1,
+              "sample_seconds": 9.98,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 24.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 6262784,
+            "startup_ms": 597.1,
+            "views": {
+              "footprint_bytes": 207031560,
+              "cpu_percent_of_one_core": 50.27,
+              "cycles_per_sec": 1124128482,
+              "instructions_per_sec": 3971832435,
+              "cpu_milliwatts": 744.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 383.5,
+              "sample_seconds": 6.01,
+              "processes": 4
+            },
+            "text": {
+              "footprint_bytes": 204164360,
+              "cpu_percent_of_one_core": 53.6,
+              "cycles_per_sec": 1365923112,
+              "instructions_per_sec": 4301780429,
+              "cpu_milliwatts": 1014.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 319.5,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "scroll": {
+              "footprint_bytes": 254266824,
+              "cpu_percent_of_one_core": 41.77,
+              "cycles_per_sec": 952149767,
+              "instructions_per_sec": 3604939757,
+              "cpu_milliwatts": 666.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 295.8,
+              "sample_seconds": 6.0,
+              "processes": 4
+            },
+            "layers": {
+              "footprint_bytes": 361418568,
+              "cpu_percent_of_one_core": 172.84,
+              "cycles_per_sec": 5256724893,
+              "instructions_per_sec": 11468518436,
+              "cpu_milliwatts": 3979.3,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 342.5,
+              "sample_seconds": 5.99,
+              "processes": 4
+            },
+            "static": {
+              "footprint_bytes": 199659336,
+              "cpu_percent_of_one_core": 0.05,
+              "cycles_per_sec": 488416,
+              "instructions_per_sec": 262885,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 17,
+              "wakeups_per_sec": 2.3,
+              "sample_seconds": 10.0,
+              "processes": 4
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 23.0
+              }
+            }
+          }
+        ]
+      },
+      "electrobun": {
+        "bytes_on_disk": 96550912,
+        "startup_ms": 727.3,
+        "views": {
+          "footprint_bytes": 211570552,
+          "cpu_percent_of_one_core": 50.01,
+          "cycles_per_sec": 1103946772,
+          "instructions_per_sec": 3944056963,
+          "cpu_milliwatts": 733.3,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 323.1,
+          "processes": 5
+        },
+        "text": {
+          "footprint_bytes": 220385120,
+          "cpu_percent_of_one_core": 54.89,
+          "cycles_per_sec": 1357251684,
+          "instructions_per_sec": 4352009528,
+          "cpu_milliwatts": 980.2,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 263.0,
+          "processes": 5
+        },
+        "scroll": {
+          "footprint_bytes": 268046368,
+          "cpu_percent_of_one_core": 41.0,
+          "cycles_per_sec": 928877850,
+          "instructions_per_sec": 3591046171,
+          "cpu_milliwatts": 663.9,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 234.0,
+          "processes": 5
+        },
+        "layers": {
+          "footprint_bytes": 365384120,
+          "cpu_percent_of_one_core": 171.13,
+          "cycles_per_sec": 5215736257,
+          "instructions_per_sec": 11498899981,
+          "cpu_milliwatts": 3984.4,
+          "performance_core_percent": 96,
+          "wakeups_per_sec": 275.7,
+          "processes": 5
+        },
+        "static": {
+          "footprint_bytes": 197251488,
+          "cpu_percent_of_one_core": 0.69,
+          "cycles_per_sec": 7542569,
+          "instructions_per_sec": 4878367,
+          "cpu_milliwatts": 0.5,
+          "performance_core_percent": 14,
+          "wakeups_per_sec": 70.0,
+          "processes": 5
+        },
+        "scenes": {
+          "views": {
+            "fps": 60.0,
+            "p99_ms": 18.0
+          },
+          "text": {
+            "fps": 60.0,
+            "p99_ms": 19.0
+          },
+          "scroll": {
+            "fps": 60.0,
+            "p99_ms": 18.0
+          },
+          "layers": {
+            "fps": 60.0,
+            "p99_ms": 24.0
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 96550912,
+            "startup_ms": 713.8,
+            "views": {
+              "footprint_bytes": 209604448,
+              "cpu_percent_of_one_core": 49.93,
+              "cycles_per_sec": 1103946772,
+              "instructions_per_sec": 3941203672,
+              "cpu_milliwatts": 731.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 323.3,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "text": {
+              "footprint_bytes": 220630904,
+              "cpu_percent_of_one_core": 55.0,
+              "cycles_per_sec": 1361927977,
+              "instructions_per_sec": 4382417912,
+              "cpu_milliwatts": 986.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 264.6,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "scroll": {
+              "footprint_bytes": 271339552,
+              "cpu_percent_of_one_core": 40.89,
+              "cycles_per_sec": 928877850,
+              "instructions_per_sec": 3591046171,
+              "cpu_milliwatts": 664.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 234.4,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "layers": {
+              "footprint_bytes": 377770424,
+              "cpu_percent_of_one_core": 171.13,
+              "cycles_per_sec": 5212300527,
+              "instructions_per_sec": 11508380880,
+              "cpu_milliwatts": 3984.4,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 275.7,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 186470840,
+              "cpu_percent_of_one_core": 0.35,
+              "cycles_per_sec": 3688739,
+              "instructions_per_sec": 1993435,
+              "cpu_milliwatts": 0.1,
+              "performance_core_percent": 2,
+              "wakeups_per_sec": 70.1,
+              "sample_seconds": 10.0,
+              "processes": 5
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 24.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 96550912,
+            "startup_ms": 748.5,
+            "views": {
+              "footprint_bytes": 217206600,
+              "cpu_percent_of_one_core": 50.5,
+              "cycles_per_sec": 1120126270,
+              "instructions_per_sec": 3946972968,
+              "cpu_milliwatts": 736.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 323.1,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "text": {
+              "footprint_bytes": 222465888,
+              "cpu_percent_of_one_core": 54.82,
+              "cycles_per_sec": 1357251684,
+              "instructions_per_sec": 4352009528,
+              "cpu_milliwatts": 980.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 263.0,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "scroll": {
+              "footprint_bytes": 267636720,
+              "cpu_percent_of_one_core": 41.17,
+              "cycles_per_sec": 928445762,
+              "instructions_per_sec": 3580068263,
+              "cpu_milliwatts": 650.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 232.3,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "layers": {
+              "footprint_bytes": 360911264,
+              "cpu_percent_of_one_core": 170.97,
+              "cycles_per_sec": 5215736257,
+              "instructions_per_sec": 11495887847,
+              "cpu_milliwatts": 3980.2,
+              "performance_core_percent": 97,
+              "wakeups_per_sec": 282.4,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 197251488,
+              "cpu_percent_of_one_core": 0.69,
+              "cycles_per_sec": 8017622,
+              "instructions_per_sec": 4878367,
+              "cpu_milliwatts": 0.6,
+              "performance_core_percent": 14,
+              "wakeups_per_sec": 70.3,
+              "sample_seconds": 10.01,
+              "processes": 5
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 23.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 96550912,
+            "startup_ms": 727.3,
+            "views": {
+              "footprint_bytes": 211570552,
+              "cpu_percent_of_one_core": 49.34,
+              "cycles_per_sec": 1092716641,
+              "instructions_per_sec": 3933264769,
+              "cpu_milliwatts": 733.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 321.0,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "text": {
+              "footprint_bytes": 216600464,
+              "cpu_percent_of_one_core": 54.46,
+              "cycles_per_sec": 1346414831,
+              "instructions_per_sec": 4351574127,
+              "cpu_milliwatts": 978.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 262.2,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "scroll": {
+              "footprint_bytes": 268046368,
+              "cpu_percent_of_one_core": 40.86,
+              "cycles_per_sec": 936690540,
+              "instructions_per_sec": 3594459405,
+              "cpu_milliwatts": 676.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 237.5,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "layers": {
+              "footprint_bytes": 365384120,
+              "cpu_percent_of_one_core": 171.42,
+              "cycles_per_sec": 5223490908,
+              "instructions_per_sec": 11498899981,
+              "cpu_milliwatts": 3985.4,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 280.8,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 209768888,
+              "cpu_percent_of_one_core": 0.74,
+              "cycles_per_sec": 8361371,
+              "instructions_per_sec": 5211379,
+              "cpu_milliwatts": 0.5,
+              "performance_core_percent": 16,
+              "wakeups_per_sec": 70.0,
+              "sample_seconds": 10.0,
+              "processes": 5
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 24.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 96550912,
+            "startup_ms": 752.4,
+            "views": {
+              "footprint_bytes": 213831496,
+              "cpu_percent_of_one_core": 50.6,
+              "cycles_per_sec": 1121419889,
+              "instructions_per_sec": 3966681303,
+              "cpu_milliwatts": 740.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 321.3,
+              "sample_seconds": 6.01,
+              "processes": 5
+            },
+            "text": {
+              "footprint_bytes": 215961440,
+              "cpu_percent_of_one_core": 55.1,
+              "cycles_per_sec": 1387936450,
+              "instructions_per_sec": 4382450174,
+              "cpu_milliwatts": 1014.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 264.9,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "scroll": {
+              "footprint_bytes": 271323144,
+              "cpu_percent_of_one_core": 41.06,
+              "cycles_per_sec": 933687336,
+              "instructions_per_sec": 3594338819,
+              "cpu_milliwatts": 663.9,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 234.0,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "layers": {
+              "footprint_bytes": 350261664,
+              "cpu_percent_of_one_core": 169.84,
+              "cycles_per_sec": 5183861129,
+              "instructions_per_sec": 11480724347,
+              "cpu_milliwatts": 3973.2,
+              "performance_core_percent": 97,
+              "wakeups_per_sec": 269.7,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 147362208,
+              "cpu_percent_of_one_core": 0.32,
+              "cycles_per_sec": 3299077,
+              "instructions_per_sec": 2024953,
+              "cpu_milliwatts": 0.2,
+              "performance_core_percent": 7,
+              "wakeups_per_sec": 69.6,
+              "sample_seconds": 10.0,
+              "processes": 5
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 23.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 96550912,
+            "startup_ms": 703.4,
+            "views": {
+              "footprint_bytes": 211111752,
+              "cpu_percent_of_one_core": 50.01,
+              "cycles_per_sec": 1100517125,
+              "instructions_per_sec": 3944056963,
+              "cpu_milliwatts": 726.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 325.4,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "text": {
+              "footprint_bytes": 220385120,
+              "cpu_percent_of_one_core": 54.89,
+              "cycles_per_sec": 1356213142,
+              "instructions_per_sec": 4342219942,
+              "cpu_milliwatts": 974.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 261.2,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "scroll": {
+              "footprint_bytes": 260853792,
+              "cpu_percent_of_one_core": 41.0,
+              "cycles_per_sec": 919568845,
+              "instructions_per_sec": 3568727270,
+              "cpu_milliwatts": 645.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 232.8,
+              "sample_seconds": 6.0,
+              "processes": 5
+            },
+            "layers": {
+              "footprint_bytes": 392499664,
+              "cpu_percent_of_one_core": 172.94,
+              "cycles_per_sec": 5269249343,
+              "instructions_per_sec": 11540193118,
+              "cpu_milliwatts": 4000.4,
+              "performance_core_percent": 96,
+              "wakeups_per_sec": 270.3,
+              "sample_seconds": 5.99,
+              "processes": 5
+            },
+            "static": {
+              "footprint_bytes": 198742480,
+              "cpu_percent_of_one_core": 0.7,
+              "cycles_per_sec": 7542569,
+              "instructions_per_sec": 5137402,
+              "cpu_milliwatts": 0.6,
+              "performance_core_percent": 22,
+              "wakeups_per_sec": 69.1,
+              "sample_seconds": 9.98,
+              "processes": 5
+            },
+            "scenes": {
+              "views": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "text": {
+                "fps": 60.0,
+                "p99_ms": 19.0
+              },
+              "scroll": {
+                "fps": 60.0,
+                "p99_ms": 18.0
+              },
+              "layers": {
+                "fps": 60.0,
+                "p99_ms": 24.0
+              }
+            }
+          }
+        ]
+      },
+      "react-native-macos": {
+        "bytes_on_disk": 18116608,
+        "startup_ms": 273.3,
+        "views": {
+          "footprint_bytes": 100516944,
+          "cpu_percent_of_one_core": 114.85,
+          "cycles_per_sec": 3662789763,
+          "instructions_per_sec": 14195477666,
+          "cpu_milliwatts": 3954.6,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 21.1,
+          "processes": 1
+        },
+        "text": {
+          "footprint_bytes": 88671312,
+          "cpu_percent_of_one_core": 199.62,
+          "cycles_per_sec": 6318841647,
+          "instructions_per_sec": 19130012968,
+          "cpu_milliwatts": 5967.3,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 12.5,
+          "processes": 1
+        },
+        "scroll": {
+          "footprint_bytes": 198657200,
+          "cpu_percent_of_one_core": 197.91,
+          "cycles_per_sec": 6264807522,
+          "instructions_per_sec": 19817247956,
+          "cpu_milliwatts": 5958.1,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 17.3,
+          "processes": 1
+        },
+        "layers": {
+          "footprint_bytes": 167986352,
+          "cpu_percent_of_one_core": 117.76,
+          "cycles_per_sec": 3753436187,
+          "instructions_per_sec": 13196411852,
+          "cpu_milliwatts": 3895.4,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 109.2,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 97797296,
+          "cpu_percent_of_one_core": 0.0,
+          "cycles_per_sec": 31240,
+          "instructions_per_sec": 12303,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 0.1,
+          "processes": 1
+        },
+        "scenes": {
+          "views": {
+            "fps": 92.8,
+            "p99_ms": 13.0
+          },
+          "text": {
+            "fps": 131.3,
+            "p99_ms": 9.9
+          },
+          "scroll": {
+            "fps": 223.9,
+            "p99_ms": 5.7
+          },
+          "layers": {
+            "fps": 397.3,
+            "p99_ms": 3.6
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 284.6,
+            "views": {
+              "footprint_bytes": 100516944,
+              "cpu_percent_of_one_core": 114.84,
+              "cycles_per_sec": 3656626647,
+              "instructions_per_sec": 14201386971,
+              "cpu_milliwatts": 3962.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 21.1,
+              "sample_seconds": 5.98,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 88671312,
+              "cpu_percent_of_one_core": 199.52,
+              "cycles_per_sec": 6318841647,
+              "instructions_per_sec": 19188023224,
+              "cpu_milliwatts": 5986.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 12.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 198771912,
+              "cpu_percent_of_one_core": 197.95,
+              "cycles_per_sec": 6267467652,
+              "instructions_per_sec": 19887292267,
+              "cpu_milliwatts": 5963.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 18.3,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 110052528,
+              "cpu_percent_of_one_core": 117.59,
+              "cycles_per_sec": 3748256568,
+              "instructions_per_sec": 13196411852,
+              "cpu_milliwatts": 3895.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 111.6,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 96044208,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 33398,
+              "instructions_per_sec": 9732,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.1,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 92.9,
+                "p99_ms": 13.1
+              },
+              "text": {
+                "fps": 132.1,
+                "p99_ms": 9.7
+              },
+              "scroll": {
+                "fps": 225.4,
+                "p99_ms": 5.7
+              },
+              "layers": {
+                "fps": 397.4,
+                "p99_ms": 3.5
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 266.2,
+            "views": {
+              "footprint_bytes": 100582480,
+              "cpu_percent_of_one_core": 114.73,
+              "cycles_per_sec": 3662789763,
+              "instructions_per_sec": 14132801004,
+              "cpu_milliwatts": 3954.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 20.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 94749776,
+              "cpu_percent_of_one_core": 200.08,
+              "cycles_per_sec": 6334416005,
+              "instructions_per_sec": 19090387652,
+              "cpu_milliwatts": 5967.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 11.2,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 198657200,
+              "cpu_percent_of_one_core": 197.81,
+              "cycles_per_sec": 6264807522,
+              "instructions_per_sec": 19797416101,
+              "cpu_milliwatts": 5958.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 18.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 180618440,
+              "cpu_percent_of_one_core": 117.56,
+              "cycles_per_sec": 3752905481,
+              "instructions_per_sec": 13215582477,
+              "cpu_milliwatts": 3895.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 109.4,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 97567920,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 31240,
+              "instructions_per_sec": 12431,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.1,
+              "sample_seconds": 10.01,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 92.5,
+                "p99_ms": 13.0
+              },
+              "text": {
+                "fps": 130.5,
+                "p99_ms": 9.9
+              },
+              "scroll": {
+                "fps": 223.7,
+                "p99_ms": 5.7
+              },
+              "layers": {
+                "fps": 397.3,
+                "p99_ms": 3.5
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 276.6,
+            "views": {
+              "footprint_bytes": 100303928,
+              "cpu_percent_of_one_core": 114.89,
+              "cycles_per_sec": 3663318770,
+              "instructions_per_sec": 14195477666,
+              "cpu_milliwatts": 3951.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 21.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 86623312,
+              "cpu_percent_of_one_core": 199.88,
+              "cycles_per_sec": 6324195800,
+              "instructions_per_sec": 19150820979,
+              "cpu_milliwatts": 5970.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 12.2,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 193135816,
+              "cpu_percent_of_one_core": 197.93,
+              "cycles_per_sec": 6259458476,
+              "instructions_per_sec": 19803259962,
+              "cpu_milliwatts": 5944.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 15.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 167347376,
+              "cpu_percent_of_one_core": 117.77,
+              "cycles_per_sec": 3753436187,
+              "instructions_per_sec": 13148238580,
+              "cpu_milliwatts": 3880.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 108.9,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 97797296,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 34395,
+              "instructions_per_sec": 12655,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.1,
+              "sample_seconds": 10.01,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 92.8,
+                "p99_ms": 12.8
+              },
+              "text": {
+                "fps": 131.3,
+                "p99_ms": 10.0
+              },
+              "scroll": {
+                "fps": 223.9,
+                "p99_ms": 5.6
+              },
+              "layers": {
+                "fps": 395.1,
+                "p99_ms": 3.6
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 273.3,
+            "views": {
+              "footprint_bytes": 100320312,
+              "cpu_percent_of_one_core": 114.89,
+              "cycles_per_sec": 3667488378,
+              "instructions_per_sec": 14254502493,
+              "cpu_milliwatts": 3967.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 20.3,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 96470120,
+              "cpu_percent_of_one_core": 197.59,
+              "cycles_per_sec": 6255624453,
+              "instructions_per_sec": 19130012968,
+              "cpu_milliwatts": 5948.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 16.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 199623904,
+              "cpu_percent_of_one_core": 197.68,
+              "cycles_per_sec": 6262049349,
+              "instructions_per_sec": 19817247956,
+              "cpu_milliwatts": 5950.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 15.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 171017416,
+              "cpu_percent_of_one_core": 117.82,
+              "cycles_per_sec": 3757649307,
+              "instructions_per_sec": 13148816682,
+              "cpu_milliwatts": 3884.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 106.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 98714824,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 9505,
+              "instructions_per_sec": 10174,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 0.1,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 93.2,
+                "p99_ms": 12.9
+              },
+              "text": {
+                "fps": 133.1,
+                "p99_ms": 9.5
+              },
+              "scroll": {
+                "fps": 224.0,
+                "p99_ms": 5.7
+              },
+              "layers": {
+                "fps": 395.3,
+                "p99_ms": 3.6
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 18116608,
+            "startup_ms": 269.0,
+            "views": {
+              "footprint_bytes": 100680784,
+              "cpu_percent_of_one_core": 114.85,
+              "cycles_per_sec": 3660264456,
+              "instructions_per_sec": 14133574557,
+              "cpu_milliwatts": 3949.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 21.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 87295056,
+              "cpu_percent_of_one_core": 199.62,
+              "cycles_per_sec": 6317432141,
+              "instructions_per_sec": 18917629712,
+              "cpu_milliwatts": 5932.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 13.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 195331272,
+              "cpu_percent_of_one_core": 197.91,
+              "cycles_per_sec": 6265930822,
+              "instructions_per_sec": 19871831901,
+              "cpu_milliwatts": 5966.6,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 17.3,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 167986352,
+              "cpu_percent_of_one_core": 117.76,
+              "cycles_per_sec": 3754135447,
+              "instructions_per_sec": 13215635694,
+              "cpu_milliwatts": 3898.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 109.2,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 98895024,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 24823,
+              "instructions_per_sec": 12303,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.1,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 92.4,
+                "p99_ms": 13.1
+              },
+              "text": {
+                "fps": 129.7,
+                "p99_ms": 9.9
+              },
+              "scroll": {
+                "fps": 223.2,
+                "p99_ms": 5.8
+              },
+              "layers": {
+                "fps": 397.5,
+                "p99_ms": 3.6
+              }
+            }
+          }
+        ]
+      },
+      "react-native-gpui": {
+        "bytes_on_disk": 31973376,
+        "startup_ms": 252.1,
+        "views": {
+          "footprint_bytes": 137233440,
+          "cpu_percent_of_one_core": 54.67,
+          "cycles_per_sec": 1564898022,
+          "instructions_per_sec": 5605172162,
+          "cpu_milliwatts": 1605.7,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 163.1,
+          "processes": 1
+        },
+        "text": {
+          "footprint_bytes": 131368016,
+          "cpu_percent_of_one_core": 82.26,
+          "cycles_per_sec": 2601282116,
+          "instructions_per_sec": 8807779660,
+          "cpu_milliwatts": 2579.8,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 121.3,
+          "processes": 1
+        },
+        "scroll": {
+          "footprint_bytes": 280544504,
+          "cpu_percent_of_one_core": 116.23,
+          "cycles_per_sec": 3704402472,
+          "instructions_per_sec": 10299728946,
+          "cpu_milliwatts": 3447.8,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 89.0,
+          "processes": 1
+        },
+        "layers": {
+          "footprint_bytes": 926025096,
+          "cpu_percent_of_one_core": 55.12,
+          "cycles_per_sec": 1347814887,
+          "instructions_per_sec": 2795344367,
+          "cpu_milliwatts": 710.0,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 165.7,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 677856672,
+          "cpu_percent_of_one_core": 0.01,
+          "cycles_per_sec": 82190,
+          "instructions_per_sec": 28275,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 0.4,
+          "processes": 1
+        },
+        "scenes": {
+          "views": {
+            "fps": 42.4,
+            "p99_ms": 24.1
+          },
+          "text": {
+            "fps": 42.2,
+            "p99_ms": 24.1
+          },
+          "scroll": {
+            "fps": 42.2,
+            "p99_ms": 24.1
+          },
+          "layers": {
+            "fps": 42.2,
+            "p99_ms": 24.1
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 31973376,
+            "startup_ms": 248.6,
+            "views": {
+              "footprint_bytes": 138822736,
+              "cpu_percent_of_one_core": 54.3,
+              "cycles_per_sec": 1550303189,
+              "instructions_per_sec": 5585941001,
+              "cpu_milliwatts": 1596.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 163.1,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 128549992,
+              "cpu_percent_of_one_core": 82.26,
+              "cycles_per_sec": 2601282116,
+              "instructions_per_sec": 8859806515,
+              "cpu_milliwatts": 2600.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 121.3,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 280544504,
+              "cpu_percent_of_one_core": 116.23,
+              "cycles_per_sec": 3659596342,
+              "instructions_per_sec": 10225713472,
+              "cpu_milliwatts": 3350.3,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 84.1,
+              "sample_seconds": 6.01,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 933430712,
+              "cpu_percent_of_one_core": 55.21,
+              "cycles_per_sec": 1347814887,
+              "instructions_per_sec": 2801477061,
+              "cpu_milliwatts": 710.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 165.6,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 677856672,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 100246,
+              "instructions_per_sec": 28275,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 9.99,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 42.2,
+                "p99_ms": 24.1
+              },
+              "text": {
+                "fps": 42.1,
+                "p99_ms": 24.1
+              },
+              "scroll": {
+                "fps": 42.5,
+                "p99_ms": 24.1
+              },
+              "layers": {
+                "fps": 42.4,
+                "p99_ms": 24.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 31973376,
+            "startup_ms": 264.4,
+            "views": {
+              "footprint_bytes": 129614928,
+              "cpu_percent_of_one_core": 54.63,
+              "cycles_per_sec": 1561717124,
+              "instructions_per_sec": 5610525038,
+              "cpu_milliwatts": 1599.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 161.7,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 124765240,
+              "cpu_percent_of_one_core": 82.52,
+              "cycles_per_sec": 2603160576,
+              "instructions_per_sec": 8754280826,
+              "cpu_milliwatts": 2574.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 124.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 276432072,
+              "cpu_percent_of_one_core": 116.24,
+              "cycles_per_sec": 3704402472,
+              "instructions_per_sec": 10272310199,
+              "cpu_milliwatts": 3434.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 90.7,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 934692280,
+              "cpu_percent_of_one_core": 55.12,
+              "cycles_per_sec": 1351442629,
+              "instructions_per_sec": 2795344367,
+              "cpu_milliwatts": 715.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 165.8,
+              "sample_seconds": 5.99,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 678233504,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 36716,
+              "instructions_per_sec": 17058,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 42.5,
+                "p99_ms": 24.1
+              },
+              "text": {
+                "fps": 42.7,
+                "p99_ms": 24.1
+              },
+              "scroll": {
+                "fps": 42.1,
+                "p99_ms": 24.1
+              },
+              "layers": {
+                "fps": 42.2,
+                "p99_ms": 24.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 31973376,
+            "startup_ms": 232.0,
+            "views": {
+              "footprint_bytes": 139134032,
+              "cpu_percent_of_one_core": 54.67,
+              "cycles_per_sec": 1564898022,
+              "instructions_per_sec": 5598335209,
+              "cpu_milliwatts": 1608.9,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 163.7,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 135480424,
+              "cpu_percent_of_one_core": 81.78,
+              "cycles_per_sec": 2593573738,
+              "instructions_per_sec": 8816335748,
+              "cpu_milliwatts": 2579.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 121.3,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 281363680,
+              "cpu_percent_of_one_core": 116.34,
+              "cycles_per_sec": 3710187832,
+              "instructions_per_sec": 10299728946,
+              "cpu_milliwatts": 3447.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 91.6,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 886867384,
+              "cpu_percent_of_one_core": 55.06,
+              "cycles_per_sec": 1325585572,
+              "instructions_per_sec": 2782290673,
+              "cpu_milliwatts": 694.2,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 166.1,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 606995872,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 90365,
+              "instructions_per_sec": 34895,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 42.3,
+                "p99_ms": 24.1
+              },
+              "text": {
+                "fps": 42.1,
+                "p99_ms": 24.1
+              },
+              "scroll": {
+                "fps": 42.2,
+                "p99_ms": 24.1
+              },
+              "layers": {
+                "fps": 42.0,
+                "p99_ms": 24.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 31973376,
+            "startup_ms": 267.0,
+            "views": {
+              "footprint_bytes": 129614928,
+              "cpu_percent_of_one_core": 54.88,
+              "cycles_per_sec": 1570128787,
+              "instructions_per_sec": 5605172162,
+              "cpu_milliwatts": 1605.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 162.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 131368016,
+              "cpu_percent_of_one_core": 82.48,
+              "cycles_per_sec": 2607545248,
+              "instructions_per_sec": 8768425465,
+              "cpu_milliwatts": 2579.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 120.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 286426336,
+              "cpu_percent_of_one_core": 116.04,
+              "cycles_per_sec": 3700710709,
+              "instructions_per_sec": 10366017327,
+              "cpu_milliwatts": 3461.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 89.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 859538872,
+              "cpu_percent_of_one_core": 54.53,
+              "cycles_per_sec": 1372596075,
+              "instructions_per_sec": 2791998773,
+              "cpu_milliwatts": 751.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 164.9,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 721634744,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 66841,
+              "instructions_per_sec": 28234,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 10.02,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 42.4,
+                "p99_ms": 24.1
+              },
+              "text": {
+                "fps": 42.2,
+                "p99_ms": 24.1
+              },
+              "scroll": {
+                "fps": 42.1,
+                "p99_ms": 24.1
+              },
+              "layers": {
+                "fps": 42.1,
+                "p99_ms": 24.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 31973376,
+            "startup_ms": 252.1,
+            "views": {
+              "footprint_bytes": 137233440,
+              "cpu_percent_of_one_core": 56.78,
+              "cycles_per_sec": 1658407509,
+              "instructions_per_sec": 5716372481,
+              "cpu_milliwatts": 1676.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 164.1,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 134906912,
+              "cpu_percent_of_one_core": 82.12,
+              "cycles_per_sec": 2595651581,
+              "instructions_per_sec": 8807779660,
+              "cpu_milliwatts": 2583.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 124.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 279168152,
+              "cpu_percent_of_one_core": 116.23,
+              "cycles_per_sec": 3710570112,
+              "instructions_per_sec": 10372133550,
+              "cpu_milliwatts": 3478.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 88.4,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 926025096,
+              "cpu_percent_of_one_core": 55.26,
+              "cycles_per_sec": 1345732375,
+              "instructions_per_sec": 2804971922,
+              "cpu_milliwatts": 708.9,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 165.7,
+              "sample_seconds": 5.99,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 666273136,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 82190,
+              "instructions_per_sec": 32625,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 43.0,
+                "p99_ms": 24.1
+              },
+              "text": {
+                "fps": 42.8,
+                "p99_ms": 24.1
+              },
+              "scroll": {
+                "fps": 42.5,
+                "p99_ms": 24.1
+              },
+              "layers": {
+                "fps": 42.5,
+                "p99_ms": 24.1
+              }
+            }
+          }
+        ]
+      },
+      "react-native-gpu-desktop": {
+        "bytes_on_disk": 9850880,
+        "startup_ms": 264.2,
+        "views": {
+          "footprint_bytes": 77399048,
+          "cpu_percent_of_one_core": 90.83,
+          "cycles_per_sec": 2889370741,
+          "instructions_per_sec": 11322814977,
+          "cpu_milliwatts": 3265.8,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 43.5,
+          "processes": 1
+        },
+        "text": {
+          "footprint_bytes": 75334664,
+          "cpu_percent_of_one_core": 76.39,
+          "cycles_per_sec": 2402009039,
+          "instructions_per_sec": 8197403271,
+          "cpu_milliwatts": 2557.5,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 1.2,
+          "processes": 1
+        },
+        "scroll": {
+          "footprint_bytes": 143885368,
+          "cpu_percent_of_one_core": 47.49,
+          "cycles_per_sec": 1090711726,
+          "instructions_per_sec": 3798241035,
+          "cpu_milliwatts": 849.3,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 1.0,
+          "processes": 1
+        },
+        "layers": {
+          "footprint_bytes": 195953816,
+          "cpu_percent_of_one_core": 50.07,
+          "cycles_per_sec": 1006620522,
+          "instructions_per_sec": 2803762850,
+          "cpu_milliwatts": 567.1,
+          "performance_core_percent": 100,
+          "wakeups_per_sec": 3.7,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 86967400,
+          "cpu_percent_of_one_core": 0.01,
+          "cycles_per_sec": 81740,
+          "instructions_per_sec": 37351,
+          "cpu_milliwatts": 0.0,
+          "performance_core_percent": 0,
+          "wakeups_per_sec": 0.4,
+          "processes": 1
+        },
+        "scenes": {
+          "views": {
+            "fps": 120.0,
+            "p99_ms": 8.7
+          },
+          "text": {
+            "fps": 120.0,
+            "p99_ms": 8.7
+          },
+          "scroll": {
+            "fps": 120.0,
+            "p99_ms": 8.7
+          },
+          "layers": {
+            "fps": 119.8,
+            "p99_ms": 9.3
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 270.0,
+            "views": {
+              "footprint_bytes": 77972488,
+              "cpu_percent_of_one_core": 90.58,
+              "cycles_per_sec": 2881623442,
+              "instructions_per_sec": 11323792156,
+              "cpu_milliwatts": 3273.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 43.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 76039224,
+              "cpu_percent_of_one_core": 76.17,
+              "cycles_per_sec": 2395557034,
+              "instructions_per_sec": 8205706716,
+              "cpu_milliwatts": 2557.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 150881360,
+              "cpu_percent_of_one_core": 47.27,
+              "cycles_per_sec": 1084766117,
+              "instructions_per_sec": 3779972072,
+              "cpu_milliwatts": 842.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 195953816,
+              "cpu_percent_of_one_core": 49.69,
+              "cycles_per_sec": 999244335,
+              "instructions_per_sec": 2818159490,
+              "cpu_milliwatts": 567.1,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 2.2,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 94422168,
+              "cpu_percent_of_one_core": 0.03,
+              "cycles_per_sec": 276610,
+              "instructions_per_sec": 375892,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 8.6
+              },
+              "layers": {
+                "fps": 119.8,
+                "p99_ms": 9.3
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 264.2,
+            "views": {
+              "footprint_bytes": 78005256,
+              "cpu_percent_of_one_core": 91.1,
+              "cycles_per_sec": 2895929315,
+              "instructions_per_sec": 11326087309,
+              "cpu_milliwatts": 3265.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 43.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 75318304,
+              "cpu_percent_of_one_core": 76.39,
+              "cycles_per_sec": 2402009039,
+              "instructions_per_sec": 8197403271,
+              "cpu_milliwatts": 2553.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 141050936,
+              "cpu_percent_of_one_core": 47.97,
+              "cycles_per_sec": 1090619765,
+              "instructions_per_sec": 3798241035,
+              "cpu_milliwatts": 837.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.2,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 196494440,
+              "cpu_percent_of_one_core": 50.14,
+              "cycles_per_sec": 1006620522,
+              "instructions_per_sec": 2775072658,
+              "cpu_milliwatts": 558.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 3.7,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 87049320,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 43215,
+              "instructions_per_sec": 19336,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.3,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 8.6
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "layers": {
+                "fps": 119.8,
+                "p99_ms": 9.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 261.9,
+            "views": {
+              "footprint_bytes": 76219400,
+              "cpu_percent_of_one_core": 90.83,
+              "cycles_per_sec": 2889370741,
+              "instructions_per_sec": 11321610264,
+              "cpu_milliwatts": 3264.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 42.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 75334664,
+              "cpu_percent_of_one_core": 77.78,
+              "cycles_per_sec": 2452321219,
+              "instructions_per_sec": 8195340571,
+              "cpu_milliwatts": 2562.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.2,
+              "sample_seconds": 5.99,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 142591032,
+              "cpu_percent_of_one_core": 47.49,
+              "cycles_per_sec": 1090711726,
+              "instructions_per_sec": 3805671420,
+              "cpu_milliwatts": 849.3,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 192644224,
+              "cpu_percent_of_one_core": 50.6,
+              "cycles_per_sec": 1016616326,
+              "instructions_per_sec": 2803762850,
+              "cpu_milliwatts": 564.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 2.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 86885504,
+              "cpu_percent_of_one_core": 0.0,
+              "cycles_per_sec": 55482,
+              "instructions_per_sec": 37351,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 64,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 8.8
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "layers": {
+                "fps": 119.8,
+                "p99_ms": 9.2
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 273.5,
+            "views": {
+              "footprint_bytes": 76284936,
+              "cpu_percent_of_one_core": 100.3,
+              "cycles_per_sec": 3069387653,
+              "instructions_per_sec": 11322313199,
+              "cpu_milliwatts": 3330.0,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 43.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 73384992,
+              "cpu_percent_of_one_core": 85.97,
+              "cycles_per_sec": 2631693027,
+              "instructions_per_sec": 8263197947,
+              "cpu_milliwatts": 2637.8,
+              "performance_core_percent": 99,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 6.06,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 143885368,
+              "cpu_percent_of_one_core": 45.6,
+              "cycles_per_sec": 1227374587,
+              "instructions_per_sec": 3795980751,
+              "cpu_milliwatts": 1061.0,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 5.99,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 203015296,
+              "cpu_percent_of_one_core": 50.04,
+              "cycles_per_sec": 1015917907,
+              "instructions_per_sec": 2813122692,
+              "cpu_milliwatts": 585.4,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 4.3,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 85689472,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 129802,
+              "instructions_per_sec": 36302,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 0,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 9.98,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 119.8,
+                "p99_ms": 8.9
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 8.9
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "layers": {
+                "fps": 120.0,
+                "p99_ms": 9.3
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 9850880,
+            "startup_ms": 224.8,
+            "views": {
+              "footprint_bytes": 77399048,
+              "cpu_percent_of_one_core": 90.31,
+              "cycles_per_sec": 2868880597,
+              "instructions_per_sec": 11322814977,
+              "cpu_milliwatts": 3265.8,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 43.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 76678152,
+              "cpu_percent_of_one_core": 76.06,
+              "cycles_per_sec": 2391577094,
+              "instructions_per_sec": 8184610307,
+              "cpu_milliwatts": 2543.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 151077968,
+              "cpu_percent_of_one_core": 47.56,
+              "cycles_per_sec": 1100320755,
+              "instructions_per_sec": 3802344459,
+              "cpu_milliwatts": 861.5,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 1.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 192267368,
+              "cpu_percent_of_one_core": 50.07,
+              "cycles_per_sec": 1003292458,
+              "instructions_per_sec": 2790224651,
+              "cpu_milliwatts": 570.7,
+              "performance_core_percent": 100,
+              "wakeups_per_sec": 5.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 86967400,
+              "cpu_percent_of_one_core": 0.01,
+              "cycles_per_sec": 81740,
+              "instructions_per_sec": 38081,
+              "cpu_milliwatts": 0.0,
+              "performance_core_percent": 21,
+              "wakeups_per_sec": 0.4,
+              "sample_seconds": 10.01,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 120.0,
+                "p99_ms": 8.8
+              },
+              "text": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "scroll": {
+                "fps": 120.0,
+                "p99_ms": 8.7
+              },
+              "layers": {
+                "fps": 119.7,
+                "p99_ms": 9.5
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

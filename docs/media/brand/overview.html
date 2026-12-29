@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  Source of docs/media/overview.png, the README's high-level diagram: a React Native app, read
+  left to right into the Rust + WebGPU host, drawn on three desktops. The three windows show the
+  sample's macOS frame (docs/media/screenshots/viewport.png) in each OS's chrome, to illustrate
+  one renderer on three desktops; docs/development.md says what ran where. Badges name the
+  libraries used, with their logos: wgpu.png is the mark cropped from
+  https://raw.githubusercontent.com/gfx-rs/wgpu/trunk/logo.png; rust.svg and webgpu.svg note
+  their sources inside.
+  The screenshots are real frames from the packaged sample, written by its viewport test:
+    RNGPU_VIEWPORT_TEST=1 dist/macos/RNGpuDesktop.app/Contents/MacOS/RNGpuDesktop \
+      --screenshot /tmp/vt.png --size 1024x720 --scale 2
+    cp /tmp/vt.png.viewport-rotated.png docs/media/screenshots/viewport.png
+    cp /tmp/vt.png.viewport-activity.png docs/media/screenshots/activity.png
+  Render (from this directory):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --allow-file-access-from-files --default-background-color=00000000 \
+      --window-size=1600,866 --screenshot=../overview.png overview.html
+-->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="card.css">
+<style>
+.frame { height: 866px; }
+.win { border-radius: 14px; overflow: hidden; background: var(--panel); border: 1.5px solid var(--line); }
+.bar { height: 44px; background: #151F2E; border-bottom: 1px solid #243246; display: flex; align-items: center; padding: 0 16px; gap: 8px; font-size: var(--small); color: var(--muted); white-space: nowrap; }
+.bar b { color: var(--ink); } .bar .t { flex: 1; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: #2E3B4E; }
+.bar .x { width: 24px; text-align: center; font-size: 16px; }
+.stack { box-shadow: 0 18px 44px rgba(0,0,0,0.55); }
+.shot { display: block; width: 100%; }
+.code { font: var(--small)/1.76 Menlo, monospace; padding: 16px 22px 18px; white-space: pre; }
+.k { color: #6FB4FF; } .s { color: #F2A07B; } .c { color: var(--cyan); } .p { color: #FFC98A; }
+.cap { top: 652px; text-align: center; }
+.cap h2 { display: flex; align-items: center; justify-content: center; gap: 12px; height: 44px; white-space: nowrap; }
+.cap h2 img, .cap h2 svg { height: 38px; }
+.cap p { margin-top: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 6px 18px 6px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--panel); }
+.badge img, .badge svg { height: 32px; } .badge span { color: var(--muted); }
+</style></head>
+<body><div class="frame">
+  <img class="mesh" src="background.svg">
+
+  <!-- The logo is on the centre line, between two columns of 456px. -->
+  <!-- the app -->
+  <div class="win" style="left:80px; top:72px; width:456px; height:553px">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b style="margin-left:8px">App.tsx</b></div>
+    <div class="code"><span class="k">import</span> { View, Text }
+  <span class="k">from</span> <span class="s">'react-native'</span>;
+
+<span class="k">export default function</span> <span class="c">App</span>() {
+  <span class="k">return</span> (
+    &lt;<span class="c">View</span> <span class="p">style</span>={styles.card}&gt;
+      &lt;<span class="c">Text</span>&gt;
+        Hello, desktop
+      &lt;/<span class="c">Text</span>&gt;
+    &lt;/<span class="c">View</span>&gt;
+  );
+}</div>
+  </div>
+  <div class="cap" style="left:80px; width:456px"><h2><svg viewBox="-50 -50 100 100"><g fill="none" stroke="#61DAFB" stroke-width="6"><ellipse rx="45.3" ry="20.4"/><ellipse rx="45.3" ry="20.4" transform="rotate(60)"/><ellipse rx="45.3" ry="20.4" transform="rotate(120)"/></g><circle r="10" fill="#61DAFB"/></svg>Your React Native app</h2><p class="small">React, Fabric and Hermes, unmodified</p><div class="badge small"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="#61DAFB" stroke-width="6"><ellipse rx="45.3" ry="20.4"/><ellipse rx="45.3" ry="20.4" transform="rotate(60)"/><ellipse rx="45.3" ry="20.4" transform="rotate(120)"/></g><circle r="10" fill="#61DAFB"/></svg><b>react-native</b><span>0.86</span></div></div>
+
+  <!-- the host -->
+  <img src="logo.svg" style="left:700px; top:248px; width:200px">
+  <div class="cap" style="left:580px; width:440px"><h2><img src="rust.svg">Rust + <img src="webgpu.svg">WebGPU host</h2><p class="small">draws what Fabric changes</p><div class="badge small"><img src="wgpu.png"><b>wgpu</b><span>30</span></div></div>
+
+  <!-- flows -->
+  <svg style="left:0; top:0" width="1600" height="866" viewBox="0 0 1600 866">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#61DAFB"/></marker></defs>
+    <g fill="none" stroke="#61DAFB" stroke-width="3" stroke-linecap="round" marker-end="url(#a)">
+      <path d="M554 348 H684"/>
+      <path d="M916 348 C1010 348, 1000 130, 1232 130"/>
+      <path d="M916 348 H1046"/>
+      <path d="M916 348 C1010 348, 1000 566, 1232 566"/>
+    </g>
+  </svg>
+
+  <!-- three desktops -->
+  <div class="win stack" style="left:1250px; top:72px; width:270px"><div class="bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span style="margin-left:8px"><b>macOS</b> Metal</span></div><img class="shot" src="../screenshots/viewport.png"></div>
+  <div class="win stack" style="left:1064px; top:231px; width:270px"><div class="bar" style="padding-right:8px"><span class="t"><b>Windows</b> DX12</span><span class="x">─</span><span class="x">☐</span><span class="x">✕</span></div><img class="shot" src="../screenshots/viewport.png"></div>
+  <div class="win stack" style="left:1250px; top:390px; width:270px"><div class="bar" style="padding-right:8px"><span class="t"><b>Linux</b> Vulkan</span><span class="x">✕</span></div><img class="shot" src="../screenshots/viewport.png"></div>
+  <div class="cap" style="left:1064px; width:456px"><h2>Every desktop</h2><p class="small">one renderer, no native views</p></div>
+</div>
+</body></html>

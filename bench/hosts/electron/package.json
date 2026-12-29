@@ -1,0 +1,10 @@
+{
+  "name": "bench-electron",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0"
+  }
+}

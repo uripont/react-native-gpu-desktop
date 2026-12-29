@@ -1,0 +1,8 @@
+# Workspace-wide build environment. Nothing here applies to the default
+# macOS build.
+
+# Windows: the static CRT (/MT), which Hermes and vcpkg's
+# *-windows-static-release libraries are built with, so the shell ships
+# as one exe with no VC++ runtime to install. build.rs checks for it.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

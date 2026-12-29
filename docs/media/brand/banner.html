@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  Source of docs/media/banner.png. The cube is the sample app's, in isometric view: each face
+  is one operating system and the graphics API wgpu uses there. The logo comes from make-logo.py,
+  the triangle-mesh background (background.svg) from make-background.py.
+  Render (from this directory):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --allow-file-access-from-files --default-background-color=00000000 \
+      --window-size=1600,680 --screenshot=../banner.png banner.html
+-->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="card.css">
+<style>
+.frame { height: 680px; }
+.lead { left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.lead img { width: 104px; margin: 0 0 40px -8px; }
+.lead p { margin-top: 32px; }
+.face { left: 0; top: 0; width: 300px; height: 300px; transform-origin: 0 0; color: #0B1219; }
+.face div { position: absolute; left: 26px; bottom: 22px; }
+</style></head>
+<body><div class="frame">
+  <img class="mesh" src="background.svg">
+
+  <div class="lead">
+    <img src="logo.svg">
+    <h1>One renderer for<br>React Native<br>on the desktop</h1>
+    <p>Its own WebGPU-based pipeline draws the whole interface,<br>instead of native views or a full browser engine.</p>
+  </div>
+
+  <!-- the cube: each outline, in the face's colour, closes the seam to the next -->
+  <div class="face" style="background:#B2F5BE; outline:1px solid #B2F5BE; transform:matrix(.866,.5,-.866,.5,1219.8,40)"><div><h2>Linux</h2><div class="small" style="position:static">Vulkan</div></div></div>
+  <div class="face" style="background:#FCA277; outline:1px solid #FCA277; transform:matrix(.866,.5,0,1,960,190)"><div><h2>macOS</h2><div class="small" style="position:static">Metal</div></div></div>
+  <div class="face" style="background:#97E1FF; outline:1px solid #97E1FF; transform:matrix(.866,-.5,0,1,1219.8,340)"><div><h2>Windows</h2><div class="small" style="position:static">DirectX 12</div></div></div>
+</div>
+</body></html>

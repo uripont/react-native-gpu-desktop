@@ -1,0 +1,22 @@
+{
+  "name": "bench-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@react-native/new-app-screen": "0.86.3",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-web": "^0.21.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.27.3",
+    "@babel/plugin-transform-flow-strip-types": "^7.27.1",
+    "@babel/preset-react": "^7.27.1",
+    "babel-plugin-syntax-hermes-parser": "^0.36.0",
+    "esbuild": "^0.28.2"
+  }
+}

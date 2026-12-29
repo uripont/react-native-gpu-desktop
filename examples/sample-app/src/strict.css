@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Regular.ttf');
+  font-weight: 100 500;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Bold.ttf');
+  font-weight: 600 900;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #10191d;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+#root { display: flex; flex-direction: column; }
+
+@react-strict-dom;

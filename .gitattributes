@@ -1,0 +1,6 @@
+# LF everywhere, on Windows too: the Linux container runs these shell scripts,
+# and rustfmt checks line endings.
+* text=auto eol=lf
+# React Native Windows' build compares these with what it would generate, which
+# has CRLF, and fails when they differ.
+bench/hosts/react-native-windows/windows/Bench/AutolinkedNativeModules.g.* text eol=crlf

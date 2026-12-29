@@ -1,0 +1,20 @@
+[package]
+name = "bench-gpui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gpui = "0.3"
+gpui_platform = "0.3"
+
+# gpui_platform has no window backend on Linux unless one is asked for.
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { version = "0.3", features = ["wayland", "x11"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[workspace]

@@ -1,0 +1,42 @@
+{
+  "name": "react-native-gpu-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One GPU renderer for React Native on macOS, Windows and Linux: unmodified Fabric and Hermes, painted in Rust and wgpu. Apps install it from git; everything they use is in package/.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uripont/react-native-gpu-desktop.git"
+  },
+  "files": [
+    "package",
+    "!package/target",
+    "!package/target-linux",
+    "!package/fabric/build",
+    "!package/fabric/build-*",
+    "rust-toolchain.toml",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "bin": {
+    "rngpu-build-app": "package/tools/build-app.mjs",
+    "rngpu-start": "package/tools/start.mjs"
+  },
+  "exports": {
+    "./GPUViewport": "./package/js/components/GPUViewport.tsx",
+    "./fileDialog": "./package/js/fileDialog.ts",
+    "./keyboard": "./package/js/keyboard.ts",
+    "./package.json": "./package.json",
+    "./package/*": "./package/*"
+  },
+  "scripts": {
+    "setup": "bash dev/setup.sh",
+    "test": "bash dev/check.sh test",
+    "lint": "bash dev/check.sh lint",
+    "build:macos": "PROFILE=fast bash dev/build-desktop-macos.sh",
+    "test:acceptance": "bash dev/acceptance-macos.sh",
+    "test:platform": "node dev/platform-check.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

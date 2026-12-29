@@ -1,0 +1,7 @@
+{
+  "$schema": "../node_modules/@react-native-gpui/cli/desktop.schema.json",
+  "productName": "BenchRNGPUI",
+  "identifier": "dev.rngpu.bench.rngpui",
+  "window": { "title": "Bench", "width": 800, "height": 600, "resizable": false, "menuBar": false },
+  "bundle": { "targets": ["app"], "macos": { "minimumSystemVersion": "13.0" } }
+}

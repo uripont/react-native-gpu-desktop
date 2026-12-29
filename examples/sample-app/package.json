@@ -1,0 +1,39 @@
+{
+  "name": "rngpu-sample-app",
+  "version": "0.1.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/metro-runtime": "~57.0.12",
+    "expo": "~57.0.15",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.2",
+    "react-native-gpu-desktop": "file:../..",
+    "react-native-web": "^0.21.0",
+    "react-strict-dom": "^0.0.55"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.27.3",
+    "@types/react": "~19.2.2",
+    "@webgpu/types": "^0.1.74",
+    "autoprefixer": "^10.4.20",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.27"
+    }
+  }
+}

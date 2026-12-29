@@ -1,0 +1,31 @@
+# Hermes and glog, fetched and built by package/tools/build-hermes.sh and
+# package/tools/build-glog.sh. Not committed.
+references/
+
+# Node
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+.metro-health-check*
+
+# Rust
+target/
+
+# OS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+
+# Native build output: the Fabric core (package/fabric/build, and
+# build-linux from the Docker build), the Linux cargo target, and the
+# app's bundled bytecode.
+package/fabric/build/
+package/fabric/build-*/
+package/target-linux/
+dist-desktop/
+bench/build/
+__pycache__/

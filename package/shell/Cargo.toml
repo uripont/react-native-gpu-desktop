@@ -1,0 +1,200 @@
+[package]
+name = "rngpu-shell"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+# Publishes the shell's linker arguments to embedders (see build.rs).
+links = "rngpu_shell"
+
+# The shell is a library so an application can link it into its own
+# binary (registering a scene provider); the `shell` binary is the stock one.
+[lib]
+name = "rngpu_shell"
+path = "src/lib.rs"
+
+[[bin]]
+name = "shell"
+path = "src/main.rs"
+
+[dependencies]
+# Platform accessibility for the window runner (a11y.rs):
+# one tree, adapted to NSAccessibility, UIA, and AT-SPI. Default
+# features off keeps winit's own backend selection; accesskit_unix
+# (AT-SPI over async-io) only builds on Linux.
+accesskit = "0.25"
+accesskit_winit = { version = "0.34", default-features = false, features = ["rwh_06", "accesskit_unix", "async-io"] }
+bytemuck = { version = "1.25.2", features = ["derive"] }
+cosmic-text = "0.19"
+# OS clipboard for the window runner's editing commands. No image
+# support needed.
+arboard = { version = "3.6", default-features = false }
+base64 = "0.23"
+env_logger = { version = "0.11.11", default-features = false }
+etagere = "0.3"
+rustc-hash = "2"
+# Maps the bytecode (lib.rs); fontdb maps the fonts with it too.
+memmap2 = "0.9"
+# WebP and GIF (first frame) beside PNG and JPEG.
+gif = "0.14"
+image-webp = "0.2"
+open = "5.4"
+png = "0.18.1"
+# The system's open and save dialogs (native/file_dialog.rs). The Linux
+# backend is the desktop portal, which needs no GTK.
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+pollster = "1.0.1"
+log = "0.4"
+# SVG images (paint/images/svg.rs): usvg parses, resvg draws. Text in an
+# SVG is shaped with the app's own fonts, so no system font scan.
+resvg = { version = "0.45.1", default-features = false, features = ["raster-images", "text"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.151"
+# Unicode text for JavaScript, from ICU4X, whose data holds every locale and
+# is the same on each OS (hermes/unicode.rs).
+icu_casemap = "2.4"
+icu_collator = { version = "2.4", optional = true }
+icu_locale_core = "2.4"
+icu_normalizer = "2.4"
+# `Intl` (native/intl/), from the same library; jiff knows the time zones.
+fixed_decimal = { version = "0.7", optional = true }
+icu_calendar = { version = "2.4", optional = true }
+icu_datetime = { version = "2.4", features = ["unstable"], optional = true }
+icu_decimal = { version = "2.4", features = ["unstable"], optional = true }
+icu_experimental = { version = "0.7", optional = true }
+icu_list = { version = "2.4", optional = true }
+icu_plurals = { version = "2.4", optional = true }
+icu_provider = { version = "2.4", optional = true }
+jiff = { version = "1.1", optional = true }
+writeable = { version = "0.6", optional = true }
+# Networking (fetch, XMLHttpRequest, WebSocket, remote images). TLS is
+# rustls with ring, which needs no extra build tools on any OS, and
+# certificates are checked against the operating system's store.
+polling = { version = "3.11", optional = true }
+# Also the digests and random bytes of `crypto` (native/crypto.rs).
+ring = "0.17"
+# Secrets in the operating system's credential store (native/secrets.rs): the
+# store interface, and the in-memory store that headless runs use.
+keyring-core = { version = "1.1", default-features = false, optional = true }
+# SQLite, compiled in (native/sqlite.rs).
+libsqlite3-sys = { version = "0.41", features = ["bundled"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+rustls-platform-verifier = { version = "0.7", optional = true }
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"], optional = true }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier", "gzip", "cookies"], optional = true }
+# The system's time zone, by the name JavaScript libraries expect.
+iana-time-zone = "0.1"
+# The system's language and a character's script, to choose system fonts;
+# cosmic-text uses the same two.
+sys-locale = "0.3"
+unicode-script = "0.5"
+unicode-segmentation = "1.13"
+# Paths as file:// URLs (file_url.rs); ureq brings it too.
+url = "2.5"
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl"] }
+winit = "0.30"
+zune-jpeg = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl", "metal"] }
+# The macOS Keychain (native/secrets.rs), through security-framework.
+apple-native-keyring-store = { version = "1", default-features = false, features = ["keychain"], optional = true }
+accesskit_macos = "0.27"
+# Text input and the input methods (platform/macos/mod.rs).
+objc2 = "0.6"
+# The colour space of the window (platform/macos/mod.rs).
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "CGColorSpace"] }
+# System-browser provider: WKWebView overlaid on the wgpu
+# surface, driven through objc2. Only compiled under webview-system.
+objc2-foundation = { version = "0.3", optional = true, default-features = false, features = ["std", "NSObject", "NSString", "NSGeometry", "NSURL", "NSURLRequest"] }
+objc2-app-kit = { version = "0.3", optional = true, default-features = false, features = ["std", "NSView", "NSWindow", "NSResponder"] }
+objc2-web-kit = { version = "0.3", optional = true, default-features = false, features = [
+    "std",
+    "block2",
+    "objc2-app-kit",
+    "objc2-core-foundation",
+    "WKWebView",
+    "WKWebViewConfiguration",
+    "WKUserContentController",
+    "WKScriptMessage",
+    "WKScriptMessageHandler",
+    "WKUserScript",
+    "WKFrameInfo",
+    "WKPreferences",
+    "WKBackForwardList",
+    "WKNavigation",
+] }
+raw-window-handle = { version = "0.6", optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl", "dx12"] }
+# Windows Credential Manager (native/secrets.rs).
+windows-native-keyring-store = { version = "1", default-features = false, optional = true }
+# Registers the schemes whose links open the app (platform/windows.rs).
+windows-registry = "0.6"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl", "vulkan"] }
+# The Secret Service over D-Bus, on the async-io runtime that accesskit_unix already brings.
+zbus-secret-service-keyring-store = { version = "1", default-features = false, features = ["rt-async-io-crypto-rust"], optional = true }
+
+[build-dependencies]
+cc = "1.4.3"
+
+[features]
+default = ["intl", "networking", "secrets", "svg"]
+# JavaScript's Intl and the locale-aware methods of Date, Number and String.
+# Without it Intl is undefined, as in a Hermes built without it.
+intl = [
+    "collation",
+    "dep:fixed_decimal",
+    "dep:icu_calendar",
+    "dep:icu_datetime",
+    "dep:icu_decimal",
+    "dep:icu_experimental",
+    "dep:icu_list",
+    "dep:icu_plurals",
+    "dep:icu_provider",
+    "dep:jiff",
+    "dep:writeable",
+]
+# The order each language sorts text in, for `localeCompare`. Without it that
+# compares as `<` does.
+collation = ["dep:icu_collator"]
+# fetch, XMLHttpRequest, WebSocket and remote images (native/http.rs,
+# native/websocket.rs). Without it only local URLs load.
+networking = [
+    "dep:polling",
+    "dep:rustls",
+    "dep:rustls-platform-verifier",
+    "dep:tungstenite",
+    "dep:ureq",
+]
+# SVG images in <Image> (usvg and resvg). Without it an SVG source is an
+# unsupported image.
+svg = ["dep:resvg"]
+# The operating system's credential store behind RNGPUSecrets (native/secrets.rs).
+# Without it the module is not registered.
+secrets = [
+    "dep:keyring-core",
+    "dep:apple-native-keyring-store",
+    "dep:windows-native-keyring-store",
+    "dep:zbus-secret-service-keyring-store",
+]
+# SQLite databases for expo-sqlite (native/sqlite.rs), 1.8 MB. Off by
+# default: the packaging tool adds it for an app that has expo-sqlite.
+sqlite = ["dep:libsqlite3-sys"]
+# The development loop (tools/start.mjs): the shell runs a bundle that
+# Metro serves, compiles the updates Fast Refresh sends and reloads on request.
+# A release build has none of it (src/dev.rs).
+dev = []
+# System-browser webviews behind the WebContentProvider seam: the OS
+# engine (a WKWebView overlaid on the wgpu surface on macOS).
+webview-system = [
+    "dep:objc2-foundation",
+    "dep:objc2-app-kit",
+    "dep:objc2-web-kit",
+    "dep:raw-window-handle",
+]

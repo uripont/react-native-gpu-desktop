@@ -1,0 +1,23 @@
+/* Shared by the sources of the README's images and of docs/media/architecture.png.
+   Text has four sizes, --title, --heading, --text and --small, and two colours, plus cyan for
+   what is this project's. GitHub shows the images at about half their size. */
+@font-face { font-family: Inter; font-weight: 400; src: url(../../../package/assets/fonts/Inter-Regular.ttf); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../../../package/assets/fonts/Inter-Bold.ttf); }
+:root {
+  --title: 72px; --heading: 32px; --text: 28px; --small: 22px;
+  --ink: #E8EEF4; --muted: #A3B1C2; --cyan: #61DAFB; --line: #2A3A50; --panel: #0F1622;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1600px; background: transparent; }
+.frame {
+  position: relative; width: 1600px; overflow: hidden;
+  border-radius: 36px; border: 1.5px solid #1E2A3A;
+  background: radial-gradient(ellipse 60% 70% at 50% 40%, rgba(97,218,251,0.09), transparent 70%), #090E16;
+  font: 400 var(--text)/1.4 Inter, sans-serif; color: var(--ink);
+}
+.frame > * { position: absolute; }
+.mesh { left: 0; top: 0; width: 1600px; height: 900px; mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 20%, transparent 100%); }
+h1 { font-size: var(--title); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+h2 { font-size: var(--heading); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+p { color: var(--muted); }
+.small { font-size: var(--small); }

@@ -1,0 +1,5 @@
+# react-native-gpui needs Rust 1.98 or newer; the repository's own pin is older.
+# This file covers build.sh and the cargo runs that the CLI starts below here.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"

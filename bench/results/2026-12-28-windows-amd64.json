@@ -1,0 +1,1237 @@
+{
+  "date": "2026-12-28",
+  "only": [
+    "react-native-windows"
+  ],
+  "machine": {
+    "system": "windows",
+    "release": "Windows-11-10.0.26300-SP0",
+    "chip": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "model": "windows-amd64",
+    "display_hz": 64,
+    "busy": "A virtual machine without a GPU, on a machine that was otherwise quiet: everything is drawn on the CPU. Compare the hosts with each other, not with other systems."
+  },
+  "runs_per_app": 5,
+  "apps": {
+    "dashboard": "the dashboard of WORKLOAD.md: animates for 30 s, then rests",
+    "react-native-template": "the React Native CLI's starter app",
+    "expo-template": "Expo's blank starter app",
+    "stress": "the scenes of WORKLOAD.md: views, text, scrolling and layers, each pushed for 10 s"
+  },
+  "hosts": {
+    "electron": {
+      "group": "browser-based",
+      "description": "react-native-web in Electron (Chromium)"
+    },
+    "tauri": {
+      "group": "browser-based",
+      "description": "react-native-web in Tauri (the system's webview)"
+    },
+    "electrobun": {
+      "group": "browser-based",
+      "description": "react-native-web in Electrobun (the system's webview)"
+    },
+    "react-native-macos": {
+      "group": "native-based",
+      "description": "Microsoft's react-native-macos (AppKit views)"
+    },
+    "react-native-windows": {
+      "group": "native-based",
+      "description": "Microsoft's react-native-windows (Windows composition), the Windows App SDK shared: installed once on the computer"
+    },
+    "react-native-windows-packed": {
+      "group": "native-based",
+      "description": "Microsoft's react-native-windows (Windows composition), the Windows App SDK inside the app's folder"
+    },
+    "react-native-linux": {
+      "group": "another renderer",
+      "description": "react-native-linux (Skia on Vulkan)"
+    },
+    "react-native-gpui": {
+      "group": "another renderer",
+      "description": "react-native-gpui (GPUI)"
+    },
+    "react-native-gpu-desktop": {
+      "group": "another renderer",
+      "description": "this repository's host (wgpu)"
+    },
+    "swiftui": {
+      "group": "not React",
+      "description": "the dashboard written in SwiftUI"
+    },
+    "gpui": {
+      "group": "not React",
+      "description": "the dashboard written in Rust with GPUI"
+    }
+  },
+  "results": {
+    "dashboard": {
+      "react-native-windows": {
+        "bytes_on_disk": 53759552,
+        "startup_ms": 101.6,
+        "fps_while_running": 2240.1,
+        "animating": {
+          "footprint_bytes": 65642496,
+          "cpu_percent_of_one_core": 126.59,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 75034624,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 53759552,
+            "startup_ms": 101.6,
+            "animating": {
+              "footprint_bytes": 65921024,
+              "cpu_percent_of_one_core": 126.59,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 76210176,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 67320,
+            "fps_while_running": 2244.0
+          },
+          {
+            "bytes_on_disk": 53759552,
+            "startup_ms": 105.2,
+            "animating": {
+              "footprint_bytes": 65236992,
+              "cpu_percent_of_one_core": 126.65,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 74788864,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 65820,
+            "fps_while_running": 2194.0
+          },
+          {
+            "bytes_on_disk": 53759552,
+            "startup_ms": 105.2,
+            "animating": {
+              "footprint_bytes": 65183744,
+              "cpu_percent_of_one_core": 126.45,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 75034624,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 67054,
+            "fps_while_running": 2235.1
+          },
+          {
+            "bytes_on_disk": 53759552,
+            "startup_ms": 98.1,
+            "animating": {
+              "footprint_bytes": 65642496,
+              "cpu_percent_of_one_core": 126.43,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 75399168,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 67202,
+            "fps_while_running": 2240.1
+          },
+          {
+            "bytes_on_disk": 53759552,
+            "startup_ms": 99.8,
+            "animating": {
+              "footprint_bytes": 65761280,
+              "cpu_percent_of_one_core": 126.69,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 75026432,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 67542,
+            "fps_while_running": 2251.4
+          }
+        ]
+      },
+      "react-native-windows-packed": {
+        "bytes_on_disk": 159350809,
+        "startup_ms": 99.0,
+        "fps_while_running": 2221.0,
+        "animating": {
+          "footprint_bytes": 65208320,
+          "cpu_percent_of_one_core": 126.43,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 74973184,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 159350809,
+            "startup_ms": 103.2,
+            "animating": {
+              "footprint_bytes": 66002944,
+              "cpu_percent_of_one_core": 126.69,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 75800576,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 67342,
+            "fps_while_running": 2244.7
+          },
+          {
+            "bytes_on_disk": 159350809,
+            "startup_ms": 101.4,
+            "animating": {
+              "footprint_bytes": 65081344,
+              "cpu_percent_of_one_core": 126.43,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 74973184,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 66717,
+            "fps_while_running": 2223.9
+          },
+          {
+            "bytes_on_disk": 159350809,
+            "startup_ms": 97.7,
+            "animating": {
+              "footprint_bytes": 64868352,
+              "cpu_percent_of_one_core": 126.5,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 75440128,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 66015,
+            "fps_while_running": 2200.5
+          },
+          {
+            "bytes_on_disk": 159350809,
+            "startup_ms": 99.0,
+            "animating": {
+              "footprint_bytes": 65208320,
+              "cpu_percent_of_one_core": 126.2,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 74657792,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 66630,
+            "fps_while_running": 2221.0
+          },
+          {
+            "bytes_on_disk": 159350809,
+            "startup_ms": 93.0,
+            "animating": {
+              "footprint_bytes": 66609152,
+              "cpu_percent_of_one_core": 126.4,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 74706944,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 20.0,
+              "processes": 1
+            },
+            "frames_while_running": 66585,
+            "fps_while_running": 2219.5
+          }
+        ]
+      }
+    },
+    "react-native-template": {
+      "react-native-windows": {
+        "bytes_on_disk": 53893847,
+        "startup_ms": 118.8,
+        "static": {
+          "footprint_bytes": 56451072,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 53893847,
+            "startup_ms": 118.8,
+            "static": {
+              "footprint_bytes": 56332288,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53893847,
+            "startup_ms": 120.0,
+            "static": {
+              "footprint_bytes": 56463360,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53893847,
+            "startup_ms": 122.5,
+            "static": {
+              "footprint_bytes": 56541184,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53893847,
+            "startup_ms": 113.7,
+            "static": {
+              "footprint_bytes": 56442880,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53893847,
+            "startup_ms": 112.9,
+            "static": {
+              "footprint_bytes": 56451072,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      },
+      "react-native-windows-packed": {
+        "bytes_on_disk": 159485112,
+        "startup_ms": 113.5,
+        "static": {
+          "footprint_bytes": 56238080,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 159485112,
+            "startup_ms": 125.4,
+            "static": {
+              "footprint_bytes": 56385536,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159485112,
+            "startup_ms": 118.3,
+            "static": {
+              "footprint_bytes": 56238080,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159485112,
+            "startup_ms": 113.2,
+            "static": {
+              "footprint_bytes": 56020992,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159485112,
+            "startup_ms": 113.5,
+            "static": {
+              "footprint_bytes": 55336960,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159485112,
+            "startup_ms": 112.8,
+            "static": {
+              "footprint_bytes": 56487936,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      }
+    },
+    "expo-template": {
+      "react-native-windows": {
+        "bytes_on_disk": 53756936,
+        "startup_ms": 97.0,
+        "static": {
+          "footprint_bytes": 37875712,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 53756936,
+            "startup_ms": 97.0,
+            "static": {
+              "footprint_bytes": 38027264,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53756936,
+            "startup_ms": 92.2,
+            "static": {
+              "footprint_bytes": 36904960,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53756936,
+            "startup_ms": 97.0,
+            "static": {
+              "footprint_bytes": 37875712,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53756936,
+            "startup_ms": 101.9,
+            "static": {
+              "footprint_bytes": 36896768,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 53756936,
+            "startup_ms": 96.0,
+            "static": {
+              "footprint_bytes": 38252544,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      },
+      "react-native-windows-packed": {
+        "bytes_on_disk": 159348193,
+        "startup_ms": 92.5,
+        "static": {
+          "footprint_bytes": 37400576,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 159348193,
+            "startup_ms": 90.5,
+            "static": {
+              "footprint_bytes": 36839424,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159348193,
+            "startup_ms": 99.6,
+            "static": {
+              "footprint_bytes": 37588992,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159348193,
+            "startup_ms": 93.8,
+            "static": {
+              "footprint_bytes": 37400576,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159348193,
+            "startup_ms": 92.5,
+            "static": {
+              "footprint_bytes": 37564416,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          },
+          {
+            "bytes_on_disk": 159348193,
+            "startup_ms": 91.9,
+            "static": {
+              "footprint_bytes": 36667392,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            }
+          }
+        ]
+      }
+    },
+    "stress": {
+      "react-native-windows": {
+        "bytes_on_disk": 53760836,
+        "startup_ms": 158.8,
+        "views": {
+          "footprint_bytes": 207118336,
+          "cpu_percent_of_one_core": 209.65,
+          "processes": 1
+        },
+        "text": {
+          "footprint_bytes": 236711936,
+          "cpu_percent_of_one_core": 177.38,
+          "processes": 1
+        },
+        "scroll": {
+          "footprint_bytes": 482095104,
+          "cpu_percent_of_one_core": 144.5,
+          "processes": 1
+        },
+        "layers": {
+          "footprint_bytes": 474951680,
+          "cpu_percent_of_one_core": 206.68,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 399802368,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "scenes": {
+          "views": {
+            "fps": 66.9,
+            "p99_ms": 21.1
+          },
+          "text": {
+            "fps": 77.7,
+            "p99_ms": 22.6
+          },
+          "scroll": {
+            "fps": 680.0,
+            "p99_ms": 5.5
+          },
+          "layers": {
+            "fps": 426.7,
+            "p99_ms": 4.8
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 53760836,
+            "startup_ms": 158.1,
+            "views": {
+              "footprint_bytes": 191610880,
+              "cpu_percent_of_one_core": 209.35,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 237998080,
+              "cpu_percent_of_one_core": 176.59,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 474468352,
+              "cpu_percent_of_one_core": 147.57,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 474951680,
+              "cpu_percent_of_one_core": 207.24,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 398868480,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 66.5,
+                "p99_ms": 22.0
+              },
+              "text": {
+                "fps": 75.2,
+                "p99_ms": 22.8
+              },
+              "scroll": {
+                "fps": 663.9,
+                "p99_ms": 5.5
+              },
+              "layers": {
+                "fps": 420.0,
+                "p99_ms": 4.9
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 53760836,
+            "startup_ms": 158.8,
+            "views": {
+              "footprint_bytes": 206684160,
+              "cpu_percent_of_one_core": 209.04,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 236236800,
+              "cpu_percent_of_one_core": 176.37,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 485928960,
+              "cpu_percent_of_one_core": 144.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 474316800,
+              "cpu_percent_of_one_core": 207.19,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 394125312,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 66.3,
+                "p99_ms": 20.9
+              },
+              "text": {
+                "fps": 77.7,
+                "p99_ms": 22.4
+              },
+              "scroll": {
+                "fps": 680.0,
+                "p99_ms": 5.5
+              },
+              "layers": {
+                "fps": 426.7,
+                "p99_ms": 4.8
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 53760836,
+            "startup_ms": 165.6,
+            "views": {
+              "footprint_bytes": 208130048,
+              "cpu_percent_of_one_core": 209.65,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 237752320,
+              "cpu_percent_of_one_core": 182.41,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 482095104,
+              "cpu_percent_of_one_core": 144.05,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 477257728,
+              "cpu_percent_of_one_core": 206.68,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 404250624,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 67.0,
+                "p99_ms": 21.2
+              },
+              "text": {
+                "fps": 78.1,
+                "p99_ms": 22.2
+              },
+              "scroll": {
+                "fps": 715.1,
+                "p99_ms": 5.4
+              },
+              "layers": {
+                "fps": 424.1,
+                "p99_ms": 5.0
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 53760836,
+            "startup_ms": 162.0,
+            "views": {
+              "footprint_bytes": 209960960,
+              "cpu_percent_of_one_core": 209.98,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 235687936,
+              "cpu_percent_of_one_core": 177.38,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 484179968,
+              "cpu_percent_of_one_core": 145.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 475185152,
+              "cpu_percent_of_one_core": 205.68,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 425963520,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 67.3,
+                "p99_ms": 21.1
+              },
+              "text": {
+                "fps": 77.7,
+                "p99_ms": 22.6
+              },
+              "scroll": {
+                "fps": 677.4,
+                "p99_ms": 5.6
+              },
+              "layers": {
+                "fps": 431.9,
+                "p99_ms": 4.6
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 53760836,
+            "startup_ms": 155.0,
+            "views": {
+              "footprint_bytes": 207118336,
+              "cpu_percent_of_one_core": 210.41,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 236711936,
+              "cpu_percent_of_one_core": 180.97,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 478040064,
+              "cpu_percent_of_one_core": 142.66,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 457666560,
+              "cpu_percent_of_one_core": 205.03,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 399802368,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 66.9,
+                "p99_ms": 21.1
+              },
+              "text": {
+                "fps": 77.5,
+                "p99_ms": 23.3
+              },
+              "scroll": {
+                "fps": 689.5,
+                "p99_ms": 5.5
+              },
+              "layers": {
+                "fps": 437.6,
+                "p99_ms": 4.5
+              }
+            }
+          }
+        ]
+      },
+      "react-native-windows-packed": {
+        "bytes_on_disk": 159352093,
+        "startup_ms": 153.0,
+        "views": {
+          "footprint_bytes": 209293312,
+          "cpu_percent_of_one_core": 209.5,
+          "processes": 1
+        },
+        "text": {
+          "footprint_bytes": 236285952,
+          "cpu_percent_of_one_core": 180.33,
+          "processes": 1
+        },
+        "scroll": {
+          "footprint_bytes": 479989760,
+          "cpu_percent_of_one_core": 143.53,
+          "processes": 1
+        },
+        "layers": {
+          "footprint_bytes": 492371968,
+          "cpu_percent_of_one_core": 205.85,
+          "processes": 1
+        },
+        "static": {
+          "footprint_bytes": 397189120,
+          "cpu_percent_of_one_core": 0.0,
+          "processes": 1
+        },
+        "scenes": {
+          "views": {
+            "fps": 67.5,
+            "p99_ms": 20.8
+          },
+          "text": {
+            "fps": 78.1,
+            "p99_ms": 22.4
+          },
+          "scroll": {
+            "fps": 694.2,
+            "p99_ms": 5.3
+          },
+          "layers": {
+            "fps": 428.0,
+            "p99_ms": 5.1
+          }
+        },
+        "failed_launches": 0,
+        "in_turns": true,
+        "runs": [
+          {
+            "bytes_on_disk": 159352093,
+            "startup_ms": 152.1,
+            "views": {
+              "footprint_bytes": 205512704,
+              "cpu_percent_of_one_core": 209.41,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 236285952,
+              "cpu_percent_of_one_core": 180.85,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 482992128,
+              "cpu_percent_of_one_core": 144.17,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 494129152,
+              "cpu_percent_of_one_core": 205.85,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 393981952,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 67.5,
+                "p99_ms": 21.1
+              },
+              "text": {
+                "fps": 78.2,
+                "p99_ms": 21.9
+              },
+              "scroll": {
+                "fps": 716.7,
+                "p99_ms": 5.3
+              },
+              "layers": {
+                "fps": 428.0,
+                "p99_ms": 5.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 159352093,
+            "startup_ms": 146.0,
+            "views": {
+              "footprint_bytes": 209293312,
+              "cpu_percent_of_one_core": 209.51,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 234946560,
+              "cpu_percent_of_one_core": 172.33,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 473493504,
+              "cpu_percent_of_one_core": 142.55,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 492371968,
+              "cpu_percent_of_one_core": 205.87,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 392114176,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 67.6,
+                "p99_ms": 20.8
+              },
+              "text": {
+                "fps": 75.2,
+                "p99_ms": 22.3
+              },
+              "scroll": {
+                "fps": 697.1,
+                "p99_ms": 5.4
+              },
+              "layers": {
+                "fps": 428.3,
+                "p99_ms": 5.1
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 159352093,
+            "startup_ms": 153.0,
+            "views": {
+              "footprint_bytes": 212766720,
+              "cpu_percent_of_one_core": 208.25,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 236326912,
+              "cpu_percent_of_one_core": 180.33,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 484044800,
+              "cpu_percent_of_one_core": 144.2,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 497238016,
+              "cpu_percent_of_one_core": 207.41,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 397189120,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 68.5,
+                "p99_ms": 20.2
+              },
+              "text": {
+                "fps": 79.4,
+                "p99_ms": 22.6
+              },
+              "scroll": {
+                "fps": 679.4,
+                "p99_ms": 6.0
+              },
+              "layers": {
+                "fps": 425.3,
+                "p99_ms": 5.2
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 159352093,
+            "startup_ms": 158.9,
+            "views": {
+              "footprint_bytes": 202481664,
+              "cpu_percent_of_one_core": 209.8,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 238141440,
+              "cpu_percent_of_one_core": 186.11,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 479989760,
+              "cpu_percent_of_one_core": 143.53,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 455475200,
+              "cpu_percent_of_one_core": 205.39,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 404381696,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 65.4,
+                "p99_ms": 22.6
+              },
+              "text": {
+                "fps": 78.1,
+                "p99_ms": 22.8
+              },
+              "scroll": {
+                "fps": 694.2,
+                "p99_ms": 5.1
+              },
+              "layers": {
+                "fps": 431.1,
+                "p99_ms": 4.6
+              }
+            }
+          },
+          {
+            "bytes_on_disk": 159352093,
+            "startup_ms": 155.8,
+            "views": {
+              "footprint_bytes": 213962752,
+              "cpu_percent_of_one_core": 209.5,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "text": {
+              "footprint_bytes": 232648704,
+              "cpu_percent_of_one_core": 177.71,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "scroll": {
+              "footprint_bytes": 477601792,
+              "cpu_percent_of_one_core": 143.45,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "layers": {
+              "footprint_bytes": 476741632,
+              "cpu_percent_of_one_core": 205.0,
+              "sample_seconds": 6.0,
+              "processes": 1
+            },
+            "static": {
+              "footprint_bytes": 398213120,
+              "cpu_percent_of_one_core": 0.0,
+              "sample_seconds": 10.0,
+              "processes": 1
+            },
+            "scenes": {
+              "views": {
+                "fps": 67.1,
+                "p99_ms": 20.4
+              },
+              "text": {
+                "fps": 77.2,
+                "p99_ms": 22.4
+              },
+              "scroll": {
+                "fps": 671.9,
+                "p99_ms": 5.2
+              },
+              "layers": {
+                "fps": 427.8,
+                "p99_ms": 4.9
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "startup_only_launches": {
+    "dashboard": {
+      "react-native-windows": {
+        "startup_ms": 101.6,
+        "runs": [
+          101.6,
+          95.8,
+          103.9,
+          104.1,
+          96.7
+        ]
+      },
+      "react-native-windows-packed": {
+        "startup_ms": 93.7,
+        "runs": [
+          97.1,
+          92.7,
+          93.9,
+          93.7,
+          92.0
+        ]
+      }
+    },
+    "react-native-template": {
+      "react-native-windows": {
+        "startup_ms": 120.2,
+        "runs": [
+          120.2,
+          111.7,
+          116.2,
+          121.0,
+          120.6
+        ]
+      },
+      "react-native-windows-packed": {
+        "startup_ms": 114.4,
+        "runs": [
+          115.9,
+          116.3,
+          114.4,
+          107.5,
+          112.1
+        ]
+      }
+    },
+    "expo-template": {
+      "react-native-windows": {
+        "startup_ms": 96.2,
+        "runs": [
+          96.2,
+          97.7,
+          95.8,
+          96.3,
+          94.7
+        ]
+      },
+      "react-native-windows-packed": {
+        "startup_ms": 91.7,
+        "runs": [
+          97.4,
+          91.7,
+          88.3,
+          85.5,
+          95.4
+        ]
+      }
+    }
+  }
+}

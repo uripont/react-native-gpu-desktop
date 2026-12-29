@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  Source of docs/media/architecture.png, the diagram in docs/scope.md: how a React update becomes
+  a frame. Shares card.css with the README's images.
+  Render (from this directory):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --allow-file-access-from-files --default-background-color=00000000 \
+      --window-size=1600,918 --screenshot=../architecture.png architecture.html
+-->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="card.css">
+<style>
+.frame { height: 918px; }
+.mesh { height: 918px; object-fit: cover; }
+.panel { left: 80px; width: 1440px; border: 1.5px solid var(--line); border-radius: 14px; background: rgba(15,22,34,0.55); padding: 20px 32px; }
+.box { width: 416px; height: 124px; border: 1.5px solid var(--line); border-radius: 14px; background: #151F2E; padding: 20px 24px; }
+.box.own { border-color: var(--cyan); }
+.cyan { color: var(--cyan); }
+</style></head>
+<body><div class="frame">
+  <img class="mesh" src="background.svg">
+  <div class="panel" style="top:72px; height:236px"><b class="small">React Native, unmodified</b></div>
+  <div class="panel" style="top:448px; height:398px"><b class="small">This repository, in Rust</b></div>
+  <div class="box " style="left:112px; top:144px"><b>Your app</b><p class="small">View, Text, Image, TextInput</p></div>
+  <div class="box " style="left:592px; top:144px"><b>React and Hermes</b><p class="small">JSI, TurboModules, timers</p></div>
+  <div class="box " style="left:1072px; top:144px"><b>Fabric C++ core</b><p class="small">shadow tree, Yoga layout, diff</p></div>
+  <div class="box own" style="left:1072px; top:520px"><b>Retained scene</b><p class="small">nodes, text, images, layout</p></div>
+  <div class="box own" style="left:592px; top:520px"><b>Painter</b><p class="small">quads, glyphs, layers, clips</p></div>
+  <div class="box " style="left:112px; top:520px"><b>wgpu, one shader set</b><p class="small">Metal, DirectX 12, Vulkan</p></div>
+  <div class="box " style="left:592px; top:692px"><b>Your GPU scene</b><p class="small">SceneProvider, same device</p></div>
+
+  <p class="small" style="left:112px; top:348px">On iOS and Android these changes mount native views.<br>Here they go to one GPU renderer.</p>
+  <p class="small" style="left:838px; top:348px; width:330px; text-align:right"><b class="cyan">mount transactions</b><br>create, update, remove…</p>
+  <p class="small" style="left:1372px; top:348px"><b class="cyan">events</b><br>hit testing</p>
+  <p class="small" style="left:1072px; top:718px">Redraws only when something<br>changed. A static window idles.</p>
+
+  <svg style="left:0; top:0" width="1600" height="918" viewBox="0 0 1600 918">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#61DAFB"/></marker></defs>
+    <g fill="none" stroke="#61DAFB" stroke-width="3" stroke-linecap="round" marker-end="url(#a)">
+      <path d="M536 206 H584"/><path d="M1016 206 H1064"/>
+      <path d="M1192 276 V512"/><path d="M1348 512 V276" stroke-dasharray="2 9"/>
+      <path d="M1064 582 H1016"/><path d="M584 582 H536"/><path d="M800 684 V652"/>
+    </g>
+  </svg>
+</div>
+</body></html>

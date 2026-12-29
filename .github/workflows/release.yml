@@ -1,0 +1,173 @@
+name: Sample downloads
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'test' }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-latest, platform: macos, arch: arm64 }
+          - { runner: ubuntu-latest, platform: linux, arch: x64 }
+          - { runner: ubuntu-24.04-arm, platform: linux, arch: arm64 }
+          - { runner: windows-latest, platform: windows, arch: x64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      ARCH: ${{ matrix.arch }}
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      CMAKE_BUILD_PARALLEL_LEVEL: 3
+      VCPKG_MAX_CONCURRENCY: 3
+      RNGPU_VCPKG_ROOT: C:\rngpu-vcpkg
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: examples/sample-app/package-lock.json
+      - run: npm --prefix examples/sample-app ci
+      - if: runner.os == 'macOS'
+        run: brew install cmake ninja folly boost double-conversion fmt
+      - if: runner.os == 'macOS'
+        uses: actions/cache@v6
+        with:
+          path: |
+            references/hermes
+            references/hermes-build
+            references/glog
+            references/glog-build
+          key: references-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package/tools/build-hermes.sh', 'package/tools/build-glog.sh') }}
+      - name: Cache vcpkg and Hermes
+        if: runner.os == 'Windows'
+        uses: actions/cache@v6
+        id: windows
+        with:
+          path: |
+            C:\rngpu-vcpkg
+            C:\build\rngpu\hermes
+            C:\build\rngpu\hermes-x64
+          key: windows-x64-${{ hashFiles('package/tools/setup-windows.mjs', 'package/tools/build/windows.mjs', 'package/tools/build-hermes.sh') }}
+      - if: runner.os == 'Windows' && steps.windows.outputs.cache-hit != 'true'
+        run: node package/tools/setup-windows.mjs
+      - name: Collect licences and build native dependencies
+        run: node dev/release-licenses.mjs
+      - name: Package the sample and render it headless
+        shell: bash
+        run: |
+          [[ "$VERSION" =~ ^[a-zA-Z0-9._-]+$ ]]
+          node package/tools/build-app.mjs --platform "$PLATFORM" --root examples/sample-app \
+            --name RNGpuDesktop --id dev.rngpu.desktop.poc --out dist --profile release \
+            --cargo-manifest examples/sample-app/desktop/Cargo.toml --cargo-bin rngpu-sample-desktop \
+            --resources dist/licenses
+          file="RNGpuDesktop-$VERSION-$PLATFORM-$ARCH"
+          cd dist
+          # Linux and Windows already run --screenshot and archive the package.
+          case "$PLATFORM" in
+            macos)
+              RNGpuDesktop.app/Contents/MacOS/RNGpuDesktop --wait 1000 --screenshot screenshot.png
+              codesign --verify --strict RNGpuDesktop.app
+              ditto -c -k --keepParent RNGpuDesktop.app "$file.zip" ;;
+            linux) mv rngpudesktop-linux-*.tar.gz "$file.tar.gz" ;;
+            windows) mv RNGpuDesktop-windows-x64.zip "$file.zip" ;;
+          esac
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/screenshot.png
+          if-no-files-found: error
+      - name: Reject blank renders
+        shell: bash
+        run: |
+          node <<'JS'
+          const { PNG } = require('./examples/sample-app/node_modules/pngjs');
+          const { data } = PNG.sync.read(require('fs').readFileSync('dist/screenshot.png'));
+          const colors = new Set();
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i+3]) colors.add(data.readUIntBE(i, 3));
+          }
+          if (colors.size < 100) throw Error('Expected the sample UI, got ' + colors.size + ' colors');
+          JS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/RNGpuDesktop-${{ env.VERSION }}-*
+          if-no-files-found: error
+          compression-level: 0
+
+  checksums:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+      - run: |
+          sha256sum RNGpuDesktop-"$VERSION"-{macos-arm64.zip,linux-x64.tar.gz,linux-arm64.tar.gz,windows-x64.zip} > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checksums
+          path: SHA256SUMS
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: checksums
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: checksums
+      - run: sha256sum --check SHA256SUMS
+      - uses: actions/attest@v4
+        with:
+          subject-path: |
+            RNGpuDesktop-*
+            SHA256SUMS
+      - name: Publish the sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          cat > notes.md <<EOF
+          Try the React Native sample app drawn by one Rust and wgpu renderer, or [open the web demo](https://uripont.github.io/react-native-gpu-desktop/) without installing anything.
+
+          These files are not notarized or signed with a paid certificate. Your system will warn you. Run them at your own risk.
+
+          - \`RNGpuDesktop-$VERSION-macos-arm64.zip\` (Apple Silicon). Unzip and open the app, then allow it in System Settings > Privacy & Security > Open Anyway.
+          - \`RNGpuDesktop-$VERSION-linux-x64.tar.gz\` (x86_64). Extract and run \`rngpudesktop/bin/rngpudesktop\`.
+          - \`RNGpuDesktop-$VERSION-linux-arm64.tar.gz\` (aarch64). Extract and run \`rngpudesktop/bin/rngpudesktop\`.
+          - \`RNGpuDesktop-$VERSION-windows-x64.zip\` (x64). Extract the folder and open \`RNGpuDesktop.exe\`. In SmartScreen choose More info > Run anyway.
+
+          Linux needs glibc 2.39+ and libstdc++ with GLIBCXX_3.4.31 or later. See \`lib/BUNDLED.txt\` for exact requirements.
+
+          [Testing]($repo/blob/$GITHUB_SHA/docs/development.md#what-has-been-checked) on real hardware covers Apple Silicon and Linux x64 (AMD GPU). Linux arm64 has Docker checks only. Windows was tested only in a VM without a GPU (WARP).
+
+          [CI run]($repo/actions/runs/$GITHUB_RUN_ID) built [commit $GITHUB_SHA]($repo/commit/$GITHUB_SHA).
+          Verify each download with \`gh attestation verify <file> --repo uripont/react-native-gpu-desktop\`.
+          Download SHA256SUMS alongside your archive and run \`sha256sum --check --ignore-missing SHA256SUMS\`, or compare its entry with \`shasum -a 256 <file>\` on macOS or \`Get-FileHash <file>\` in PowerShell.
+          EOF
+          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "RNGpuDesktop $VERSION" --notes-file notes.md SHA256SUMS RNGpuDesktop-*

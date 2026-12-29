@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Libraries",
+    "slug": "rngpu-libraries",
+    "scheme": "rngpu-libraries",
+    "version": "0.1.0",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-font", "expo-image", "expo-secure-store", "expo-sqlite", "@react-native-community/datetimepicker"]
+  }
+}

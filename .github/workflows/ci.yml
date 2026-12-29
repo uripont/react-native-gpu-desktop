@@ -1,0 +1,144 @@
+# CI for react-native-gpu-desktop.
+#   app        Linux: typecheck of the sample app.
+#   templates  Linux: new Expo and React Native CLI apps that install the
+#              packed package, unchanged, bundle for
+#              the desktop host.
+#   macos      Apple Silicon: Hermes and glog, Rust fmt/clippy/tests, and on the
+#              packaged apps the GPU viewport acceptance test, the
+#              platform check and the libraries check.
+#   linux      The Linux packages in their container, with clippy, the Rust
+#              tests and the platform and libraries checks there.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: examples/sample-app/package-lock.json
+      - run: npm --prefix examples/sample-app ci
+      - run: npm --prefix examples/sample-app run typecheck
+
+  templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [expo, expo-router, react-native]
+        # The newest versions, and the oldest that work.
+        versions: [{ expo: 58, react-native: 0.89.1 }, { expo: 57, react-native: 0.86.2 }]
+    env:
+      EXPO_SDK: ${{ matrix.versions.expo }}
+      REACT_NATIVE_VERSION: ${{ matrix.versions.react-native }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: dev/try-template.sh ${{ matrix.template }} "$RUNNER_TEMP/new-${{ matrix.template }}" --bundle-only
+
+  macos:
+    # The macOS runner renders through Metal on a virtual GPU, so the
+    # acceptance test there verifies the real paint path (wgpu on Metal),
+    # not a software fallback.
+    runs-on: macos-latest # Apple Silicon (arm64)
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      CMAKE_BUILD_PARALLEL_LEVEL: 3
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build dependencies
+        run: brew install cmake ninja folly boost double-conversion fmt
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: examples/*/package-lock.json
+      - name: Install the pinned Rust toolchain
+        # rust-toolchain.toml selects the version; cargo installs it on first use.
+        run: |
+          cargo --version
+          rustup component add rustfmt clippy
+      - name: Cache Hermes and glog (sources and builds)
+        uses: actions/cache@v6
+        with:
+          path: |
+            references/hermes
+            references/hermes-build
+            references/glog
+            references/glog-build
+          key: references-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package/tools/build-hermes.sh', 'package/tools/build-glog.sh') }}
+      - name: Cache cargo registry and target
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            package/target
+          key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'package/Cargo.lock', 'examples/sample-app/desktop/Cargo.lock') }}
+      - run: npm --prefix examples/sample-app ci
+      - name: Build Hermes
+        run: package/tools/build-hermes.sh
+      - name: Build glog
+        run: package/tools/build-glog.sh
+      - name: Lint (rustfmt, clippy)
+        run: dev/check.sh lint
+      - name: Build the Fabric core
+        run: node package/tools/build-app.mjs --root examples/sample-app --platform macos --fabric-only
+      - name: Rust tests
+        run: dev/check.sh test
+      - name: Build app and run the viewport acceptance test
+        run: dev/acceptance-macos.sh
+      - name: Check networking, device APIs and native modules
+        run: node dev/platform-check.mjs
+      - run: npm --prefix examples/libraries ci
+      - name: Package the app of common libraries
+        run: npm --prefix examples/libraries run package -- --platform macos
+      - name: Check the libraries
+        run: node dev/libraries-check.mjs examples/libraries/dist/Libraries.app/Contents/MacOS/Libraries
+      - name: Upload acceptance screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: acceptance-screenshots
+          path: dist/acceptance/
+          if-no-files-found: warn
+
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: examples/*/package-lock.json
+      - run: npm --prefix examples/sample-app ci
+      - name: Build the package
+        run: PROFILE=fast dev/build-desktop-linux.sh
+      - run: npm --prefix examples/libraries ci
+      - name: Package the app of common libraries
+        run: npm --prefix examples/libraries run package -- --platform linux
+      - name: Lint, Rust tests, platform and libraries checks
+        run: node dev/check-linux.mjs

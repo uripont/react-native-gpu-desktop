@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  Source of docs/media/performance.png, the README's overview of the benchmarks: every way to run a
+  React app on the desktop, on three systems. The numbers are the "All apps" tables that
+  bench/compare.py prints, also in docs/benchmarks.md.
+  Render (from this directory):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --allow-file-access-from-files --default-background-color=00000000 \
+      --window-size=1600,1870 --screenshot=../performance.png performance.html
+-->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="card.css">
+<style>
+.frame { height: 1870px; }
+.lead { left: 80px; top: 72px; }
+.lead p { margin-top: 14px; }
+/* One colour for each group: the logo's blue for own renderers, the theme's blue-grey and white for the others.
+   The banner's cube has other colours, which stand for the systems. */
+.browser { --group: #4F6480; } .native { --group: #E8EEF4; } .own { --group: var(--cyan); }
+.legend { left: 1168px; top: 78px; width: 352px; display: grid; row-gap: 4px; }
+.legend p { display: flex; align-items: center; gap: 14px; height: 34px; padding: 0 12px; border-radius: 8px; }
+.legend i { width: 20px; height: 20px; border-radius: 4px; background: var(--group); }
+.table { left: 80px; right: 80px; top: 262px; display: grid; grid-template-columns: 204px repeat(3, 360px); column-gap: 52px; row-gap: 72px; }
+.system { display: flex; align-items: center; gap: 16px; padding-left: 12px; margin-bottom: -46px; }
+.system img { width: 44px; height: 44px; }
+.system h2 { line-height: 1.1; }
+.metric h2 { margin-bottom: 6px; }
+.metric sup { font-size: 18px; font-weight: 400; color: var(--muted); letter-spacing: 0; vertical-align: 11px; margin-left: 4px; }
+.bar { display: flex; align-items: center; height: 35px; padding: 0 12px; border-radius: 8px; font-size: var(--small); line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar span { width: 152px; flex: none; }
+.bar i { height: 20px; min-width: 1.5px; margin-right: 10px; border-radius: 0 4px 4px 0; background: var(--group); flex: none; }
+/* What the app uses but does not carry: an outline that goes on from the bar. */
+.bar i.carried { margin-right: 0; border-radius: 0; }
+.bar i.shared, .legend .shared i { background: none; border: 2px solid var(--group); }
+.bar i.shared { border-left: 0; }
+.legend .shared { --group: var(--muted); }
+.me { background: rgba(255, 255, 255, .1); color: #fff; font-weight: 700; }
+sup { font-size: .68em; line-height: 0; margin-left: 2px; }
+.notes { display: block; margin-top: 14px; }
+.notes sup { margin: 0 4px 0 0; }
+.foot { left: 80px; right: 80px; bottom: 64px; }
+</style></head>
+<body><div class="frame">
+  <img class="mesh" src="background.svg">
+
+  <div class="lead">
+    <h1>Bringing React to the desktop</h1>
+    <p>The same four apps on every approach, best first</p>
+  </div>
+  <div class="legend small">
+    <p class="browser"><i></i>Browser engine</p>
+    <p class="native"><i></i>Native views</p>
+    <p class="own"><i></i>Own renderer</p>
+    <p class="shared"><i></i>Shared, on the system</p>
+  </div>
+  <div class="table" id="table"></div>
+  <p class="foot small">RN = React Native, and RN wgpu is this repository. Medians of five launches, December 2026.<br>
+    <span class="notes"><sup>1</sup> Average (geometric mean) of the React Native template, the Expo template, an animated dashboard and a stress test.<br>
+    <sup>2</sup> Uses the browser engine installed on the system. The outline and the number in brackets count it too.<br>
+    <sup>3</sup> Uses the Windows App SDK installed on the system. The outline and the number in brackets count it too.<br>
+    <sup>4</sup> The slowest of four scenes: views, text, scrolling and layers. The displays run at 120, 64 and 60 Hz. Frames are<br>counted on the screen, in two or three launches. On Linux they are the app’s own count of its updates.<br>
+    <sup>5</sup> The system’s web view on macOS stops at 60 frames per second.<br>
+    <sup>6</sup> With our fix for a bug in how it draws text. Without the fix, scrolling runs at 4.<br>
+    <sup>7</sup> Its timer for animations keeps every scene below 60, and scrolling is slower still.<br>
+    <sup>8</sup> Drawn one frame at a time on the processor, as this machine has no GPU.</span></p>
+</div>
+<script>
+const systems = {
+  macos: ['macOS', 'apple.svg', 'Apple M1 Pro'],
+  windows: ['Windows', 'windows.svg', 'VM without a GPU'],
+  linux: ['Linux', 'linux.svg', 'AMD Radeon 780M'],
+};
+const data = {
+  "Size": {
+    macos: {"Electron": 252.52, "Tauri": 6.01, "Electrobun": 92.11, "RN macOS": 17.27, "RN GPUI": 30.49, "RN wgpu": 9.4},
+    windows: {"Electron": 357.78, "Tauri": 7.71, "Electrobun": 120.31, "RN Windows": 51.3, "RN GPUI": 35.62, "RN wgpu": 11.11},
+    linux: {"Electron": 274.47, "Tauri": 6.66, "Electrobun": 137.78, "RN Linux": 54.24, "RN GPUI": 57.9, "RN wgpu": 14.97},
+  },
+  "Startup": {
+    macos: {"Electron": 520.65, "Tauri": 594.78, "Electrobun": 706.91, "RN macOS": 259.92, "RN GPUI": 248.07, "RN wgpu": 234.62},
+    windows: {"Electron": 266.04, "Tauri": 1093.97, "Electrobun": 978.73, "RN Windows": 116.77, "RN GPUI": 143.01, "RN wgpu": 154.82},
+    linux: {"Electron": 238.06, "Tauri": 249.44, "Electrobun": 323.35, "RN Linux": 190.41, "RN GPUI": 88.09, "RN wgpu": 58.21},
+  },
+  "Memory": {
+    macos: {"Electron": 167.37, "Tauri": 128.48, "Electrobun": 145.88, "RN macOS": 50.76, "RN GPUI": 120.18, "RN wgpu": 72.05},
+    windows: {"Electron": 112.32, "Tauri": 119.05, "Electrobun": 294.73, "RN Windows": 86.49, "RN GPUI": 70.42, "RN wgpu": 73.01},
+    linux: {"Electron": 446.08, "Tauri": 386.29, "Electrobun": 414.96, "RN Linux": 151.08, "RN GPUI": 168.35, "RN wgpu": 101.63},
+  },
+  "Slowest scene": {
+    macos: {"Electron": 20.5, "Tauri": 60.0, "Electrobun": 60.0, "RN macOS": 30.8, "RN GPUI": 23.2, "RN wgpu": 117.2},
+    windows: {"Electron": 28.6, "Tauri": 26.8, "Electrobun": 27.2, "RN Windows": 10.3, "RN GPUI": 13.4, "RN wgpu": 19.8},
+    linux: {"Electron": 60, "Tauri": 60.0, "Electrobun": 60.0, "RN Linux": 36.1, "RN GPUI": 60, "RN wgpu": 60},
+  },
+};
+// What an app uses from the system without carrying it, in MB. docs/benchmarks.md says how it was measured.
+const shared = {
+  'Size': {
+    macos: { Tauri: 162, Electrobun: 162 },
+    windows: { Tauri: 944.8, Electrobun: 944.8, 'RN Windows': 101.1 },
+    linux: { Tauri: 128.6, Electrobun: 128.6 },
+  },
+};
+const group = {
+  'Electron': 'browser', 'Tauri': 'browser', 'Electrobun': 'browser', 'RN macOS': 'native', 'RN Windows': 'native',
+  'RN Linux': 'own', 'RN GPUI': 'own', 'RN wgpu': 'own me',
+};
+// The numbered notes at the foot.
+const notes = {
+  'Size': { macos: { Tauri: 2, Electrobun: 2 }, windows: { Tauri: 2, Electrobun: 2, 'RN Windows': 3 }, linux: { Tauri: 2, Electrobun: 2 } },
+  'Slowest scene': {
+    macos: { Tauri: 5, Electrobun: 5, 'RN macOS': 6, 'RN GPUI': 7 },
+    windows: { 'RN Windows': 8, 'RN GPUI': 7 },
+  },
+};
+const metrics = [
+  ['Size', 'App size', 'MB on disk,<br>less is better', 1],
+  ['Startup', 'Startup', 'ms until it is ready,<br>less is better', 1],
+  ['Memory', 'Memory', 'MB while running,<br>less is better', 1],
+  ['Slowest scene', 'Stress test', 'frames per second,<br>more is better', 4, true],
+];
+const text = (value) => value < 9.95 ? value.toFixed(1).replace('.0', '') : value.toFixed(0);
+document.getElementById('table').innerHTML = '<div></div>' +
+  Object.values(systems).map(([name, icon, machine]) =>
+    `<div class="system"><img src="${icon}"><div><h2>${name}</h2><p class="small">${machine}</p></div></div>`).join('') +
+  metrics.map(([key, title, unit, note, more]) => `<div class="metric"><h2>${title}<sup>${note}</sup></h2><p class="small">${unit}</p></div>` +
+    Object.keys(systems).map((system) => {
+      const rows = Object.entries(data[key][system]);
+      const sharedBy = (name) => shared[key]?.[system]?.[name] ?? 0;
+      const most = Math.max(...rows.map(([name, value]) => value + sharedBy(name)));
+      // Shorter bars where a second number follows, so that it fits.
+      const width = (value) => `style="width:${(value / most * (shared[key] ? 80 : 112)).toFixed(1)}px"`;
+      // Best first, by what the app carries. Among equals, this repository comes first, as its row is the one to find.
+      rows.sort(([a, x], [b, y]) => (more ? y - x : x - y) || (b === 'RN wgpu') - (a === 'RN wgpu'));
+      return '<div>' + rows.map(([name, value]) =>
+        `<div class="bar ${group[name]}"><span>${name}${notes[key]?.[system]?.[name] ? `<sup>${notes[key][system][name]}</sup>` : ''}</span>${sharedBy(name)
+          ? `<i class="carried" ${width(value)}></i><i class="shared" ${width(sharedBy(name))}></i>${text(value)}&nbsp;(${text(value + sharedBy(name))})`
+          : `<i ${width(value)}></i>${text(value)}`}</div>`).join('') + '</div>';
+    }).join('')).join('');
+</script>
+</body></html>

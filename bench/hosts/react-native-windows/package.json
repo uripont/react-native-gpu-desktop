@@ -1,0 +1,26 @@
+{
+  "name": "bench-react-native-windows",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@babel/runtime": "^7.27.3",
+    "@react-native/new-app-screen": "0.85.3",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-windows": "0.85.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.27.3",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native/babel-preset": "0.85.3",
+    "@react-native/metro-config": "0.85.3"
+  },
+  "react-native-windows": {
+    "init-windows": {
+      "name": "Bench",
+      "namespace": "Bench",
+      "template": "cpp-app"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# The staged app, the clone of react-native-linux and its build, and what npm installs.
+app/
+vendor/
+node_modules/
